@@ -1,5 +1,12 @@
 [
   {
+    "title": "Smithsonian STARS Begins Arizona Rollout with Yuma County",
+    "url": "https://www.cfa.harvard.edu/news/smithsonian-stars-begins-arizona-rollout-yuma-county",
+    "date": "2026-10-29",
+    "label": "News Release",
+    "image": "assets/images/news/news_3644427408.jpg"
+  },
+  {
     "title": "Three Smithsonian Astrophysical Observatory Scientists to Be Honored at the 2026 Smithsonian Secretary's Research Prize Ceremony",
     "url": "https://www.cfa.harvard.edu/news/three-smithsonian-astrophysical-observatory-scientists-be-honored-2026-smithsonian-secretarys",
     "date": "2026-10-27",
@@ -19,12 +26,5 @@
     "date": "2026-10-20",
     "label": "News Release",
     "image": "assets/images/news/news_2baf8d0816.jpg"
-  },
-  {
-    "title": "Astronomer Liam Connor Awarded Packard Fellowship for Science and Engineering",
-    "url": "https://www.cfa.harvard.edu/news/astronomer-liam-connor-awarded-packard-fellowship-science-and-engineering",
-    "date": "2026-10-15",
-    "label": "News Release",
-    "image": null
   }
 ]
