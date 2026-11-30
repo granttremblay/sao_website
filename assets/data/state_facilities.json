@@ -11,43 +11,38 @@
   "Banners live in assets/images/facilities/ at 660x280 (2x the card's 330px width). Masters go",
   "in facilities/originals/, which is gitignored. Regenerate with the recipe in the README.",
   "",
-  "'credit' is shown under the card the same way the state-fill credit is, and is blank until",
-  "the photographers are confirmed."
+  "'credit' is shown under the card the same way the state-fill credit is. All four are credited SAO per Grant, 2026-11-30. Note the Castle is the Smithsonian's own building rather than an SAO facility, so 'Smithsonian Institution' would also be defensible there."
  ],
-
  "AZ": {
   "file": "az.jpg",
   "kicker": "SAO operates here",
   "name": "Fred Lawrence Whipple Observatory",
   "text": "On Mount Hopkins, Arizona — SAO's largest field installation, home to the MMT and the VERITAS gamma-ray array.",
   "alt": "A VERITAS gamma-ray telescope at the Fred Lawrence Whipple Observatory under the Milky Way",
-  "credit": ""
+  "credit": "SAO"
  },
-
  "HI": {
   "file": "hi.jpg",
   "kicker": "SAO operates here",
   "name": "The Submillimeter Array",
   "text": "Eight antennas near the summit of Maunakea, Hawai'i, run with the Academia Sinica Institute of Astronomy and Astrophysics — and part of the Event Horizon Telescope.",
   "alt": "The eight antennas of the Submillimeter Array on the red cinder slopes of Maunakea",
-  "credit": ""
+  "credit": "SAO"
  },
-
  "MA": {
   "file": "ma.jpg",
   "kicker": "SAO headquarters",
   "name": "60 Garden Street, Cambridge",
   "text": "SAO is headquartered here, together with the Harvard College Observatory, as the Center for Astrophysics | Harvard & Smithsonian.",
   "alt": "The Center for Astrophysics sign at 60 Garden Street, Cambridge, Massachusetts",
-  "credit": ""
+  "credit": "SAO"
  },
-
  "DC": {
   "file": "dc.jpg",
   "kicker": "Smithsonian headquarters",
   "name": "The Smithsonian Castle",
   "text": "SAO is a research unit of the Smithsonian Institution, whose headquarters stands on the National Mall.",
   "alt": "The red sandstone Smithsonian Castle on the National Mall",
-  "credit": ""
+  "credit": "SAO"
  }
 }

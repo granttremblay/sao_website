@@ -545,7 +545,8 @@
       // hides the element in that case rather than leaving a stray rule.
       const image = STATE_IMAGES[state.abbr];
       const credits = [];
-      if (facility?.credit) credits.push(`${facility.name}: ${facility.credit}`);
+      // En dash, not a colon: "Image: Whipple Observatory: SAO" reads badly.
+      if (facility?.credit) credits.push(`${facility.name} \u2014 ${facility.credit}`);
       if (image?.credit) credits.push(image.credit);
       card.querySelector(".statcard-credit").textContent = credits.length
         ? `Image: ${credits.join(" · ")}`
