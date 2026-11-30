@@ -50,6 +50,16 @@
   const STATE_IMG_DIR = "assets/images/states/";
   let STATE_IMAGES = {};
 
+  /* ---------- Facility banners ----------
+     The handful of states where SAO itself is on the ground. These get a
+     photograph of the place above everything else on the card, so "we are
+     here" lands before any numbers do. Data in
+     assets/data/state_facilities.json; see its _README for why the list is
+     deliberately short. */
+
+  const FACILITY_IMG_DIR = "assets/images/facilities/";
+  let STATE_FACILITIES = {};
+
   /* ---------- Formatting ---------- */
 
   const numberFmt = new Intl.NumberFormat("en-US");
@@ -120,10 +130,14 @@
     // rejecting the whole load.
     fetch("assets/data/state_images.json")
       .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({})),
+    fetch("assets/data/state_facilities.json")
+      .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({}))
   ])
-    .then(([geometry, data, images]) => {
+    .then(([geometry, data, images, facilities]) => {
       STATE_IMAGES = images && typeof images === "object" ? images : {};
+      STATE_FACILITIES = facilities && typeof facilities === "object" ? facilities : {};
       build(geometry, data.states || {});
     })
     .catch(() => {
@@ -207,6 +221,10 @@
       });
       chip.dataset.abbr = "DC";
       dc.chip = chip;
+      // The chip needs its OWN pattern box. Filling it from DC's real bbox —
+      // a 3.5 x 4.2 unit sliver — tiles that fragment dozens of times across
+      // the circle instead of showing one image.
+      dc.chipBox = [CHIP.x - CHIP.r, CHIP.y - CHIP.r, CHIP.r * 2, CHIP.r * 2];
       // The chip, not the 4-unit sliver, is what the pointer and the lift use.
       dc.anchor = [CHIP.x, CHIP.y + CHIP.r];
       gChips.append(chip);
@@ -236,32 +254,40 @@
         if (!entry || state.imageAttached) continue;
         state.imageAttached = true;
 
-        const [bx, by, bw, bh] = state.bbox;
         const src = STATE_IMG_DIR + entry.file;
-        const probe = new Image();
-        probe.onload = () => {
+
+        // One pattern per TARGET, not per state: a pattern tile is positioned
+        // and sized in user space, so an element outside that box (the DC
+        // chip, which sits out in the Atlantic) would tile the box across
+        // itself rather than show the image once.
+        const paint = (element, [bx, by, bw, bh], suffix) => {
+          const id = `fill-${state.abbr}${suffix}`;
           const pattern = svgEl("pattern", {
-            id: `fill-${state.abbr}`,
+            id,
             patternUnits: "userSpaceOnUse",
             x: bx,
             y: by,
             width: bw,
             height: bh
           });
-          const image = svgEl("image", {
+          pattern.append(svgEl("image", {
             href: src,
             x: 0,
             y: 0,
             width: bw,
             height: bh,
             preserveAspectRatio: "xMidYMid slice"
-          });
-          pattern.append(image);
+          }));
           defs.append(pattern);
           // Inline style, not a fill attribute: the .usmap-state CSS rule sets
           // fill, and CSS always beats a presentation attribute.
-          state.node.style.fill = `url(#fill-${state.abbr})`;
-          if (state.chip) state.chip.style.fill = `url(#fill-${state.abbr})`;
+          element.style.fill = `url(#${id})`;
+        };
+
+        const probe = new Image();
+        probe.onload = () => {
+          paint(state.node, state.bbox, "");
+          if (state.chip && state.chipBox) paint(state.chip, state.chipBox, "-chip");
         };
         probe.src = src;
       }
@@ -379,6 +405,24 @@
     function renderCard(state) {
       const s = state.stats;
       const name = s?.name || state.name;
+
+      // --- Facility banner, above everything ---
+      const facility = STATE_FACILITIES[state.abbr];
+      const banner = card.querySelector(".statcard-facility");
+      if (facility && facility.file) {
+        const img = banner.querySelector("img");
+        img.src = FACILITY_IMG_DIR + facility.file;
+        // Not alt="": this photograph carries meaning the surrounding text
+        // does not repeat, so it is described rather than hidden.
+        img.alt = facility.alt || facility.name || "";
+        banner.querySelector(".statcard-facility-kicker").textContent = facility.kicker || "";
+        banner.querySelector(".statcard-facility-name").textContent = facility.name || "";
+        banner.querySelector(".statcard-facility-text").textContent = facility.text || "";
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+        banner.querySelector("img").removeAttribute("src");
+      }
 
       card.querySelector(".statcard-name").textContent = name;
 
@@ -500,8 +544,11 @@
       // Photograph credit. Empty when the state has no image yet; the CSS
       // hides the element in that case rather than leaving a stray rule.
       const image = STATE_IMAGES[state.abbr];
-      card.querySelector(".statcard-credit").textContent = image?.credit
-        ? `Image: ${image.credit}`
+      const credits = [];
+      if (facility?.credit) credits.push(`${facility.name}: ${facility.credit}`);
+      if (image?.credit) credits.push(image.credit);
+      card.querySelector(".statcard-credit").textContent = credits.length
+        ? `Image: ${credits.join(" · ")}`
         : "";
 
       countUp(body);

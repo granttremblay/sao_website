@@ -33,6 +33,7 @@ assets/
                             Hand-written fallback science highlights, used only where the
                             sheet says "None Found"
   data/state_images.json    Which photograph fills each state, plus its credit
+  data/state_facilities.json  Banner photo + text for states where SAO is on the ground
   images/                   Web-optimized JPEGs used by the site
     card_images/            Mission card photos (~900px wide JPEG, q70-75; .png/.webp
                             masters dropped here stay local and are gitignored)
@@ -42,6 +43,7 @@ assets/
     history_images/         Timeline photos
     mosaic/                 600x600 tiles for the rotating stats mosaic
     states/                 State map fills, cropped per state (masters in originals/)
+    facilities/             660x280 banners for the SAO-facility states (see below)
     mosaic_sources/         Raw drop folder for new mosaic images (gitignored)
     news/                   Cached CfA news images (auto-generated)
   favicon.svg               Smithsonian sunburst (+ PNG fallbacks)
@@ -814,6 +816,45 @@ the next run reproduces this one. They were environment-only at first, which mea
 that rescued Florida lived in nothing but a shell history and the next innocent `--force`
 silently reverted it to a black rectangle. Verified: a `--force` with no environment variables
 now reproduces every image byte-for-byte.
+
+#### Facility banners, and the DC sunburst
+
+A handful of states get a photograph of an SAO place above everything else on the card, so
+"we are here" lands before any numbers. Data in `assets/data/state_facilities.json`, images in
+`assets/images/facilities/` at **660x280** (2x the card's 330px width), masters in
+`facilities/originals/` (gitignored). Currently AZ (Whipple), HI (the SMA), MA (60 Garden
+Street) and DC (the Castle).
+
+**Keep the list short.** It is not for states where SAO funds work or where an astronomer uses
+our data — the science highlight and the spend figure already say that. Add an entry only where
+SAO or the Smithsonian operates the place itself, or the banner stops meaning anything.
+
+Two things the markup is careful about. Nothing in the banner is a heading, so putting it above
+the card's `<h2>` cannot break heading order. And the full-bleed image cancels the card's padding
+with **negative margins rather than `overflow: hidden`** — the card's pointer arrow is a
+`::before` sitting outside its box, and `overflow: hidden` would clip it away. Hence the explicit
+top corner radii, which differ between the desktop card (17px) and the mobile sheet (19px).
+
+To regenerate a banner after dropping a master in:
+
+```bash
+sips -s format jpeg -s formatOptions 100 originals/az.webp --out /tmp/az.jpg
+```
+
+then scale to cover 660x280, crop with a vertical anchor chosen for the subject, and save at
+quality 74. **Decode to JPEG first**: `sips` can *read* `.webp` but not *write* it, so a resize
+or crop applied straight to a webp silently no-ops and you end up converting the full-size
+original — it looks like it worked, and you get a 450KB "thumbnail". The current anchors are
+AZ 0.95, HI 0.78, MA 0.52, DC 0.40; the subject sits low in the first two, and the mask fades the
+bottom fifth of the image, so they need pushing up.
+
+**DC's chip is the Smithsonian sunburst**, taken from `assets/favicon.svg` (copied to
+`assets/images/states/dc.svg`) rather than sourced from the web — it is the authoritative file,
+it is already a circle so it crops into the chip exactly, and being SVG it stays sharp at any
+size. This also fixed a real bug: the chip used to be filled from the pattern built around DC's
+own bounding box, a 3.5 x 4.2 unit sliver sitting hundreds of units away, so it tiled that
+fragment across the circle instead of showing one image. Patterns are now built **per target**,
+not per state.
 
 #### Setting the crop visually
 

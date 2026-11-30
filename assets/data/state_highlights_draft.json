@@ -33,10 +33,9 @@
   "note": "SAO 'Chandra: Discovery in Every State' flyer, Georgia entry."
  },
  "HI": {
-  "institution": "Submillimeter Array, Maunakea",
-  "text": "SAO operates the Submillimeter Array on Maunakea, a founding station of the Event Horizon Telescope that produced humanity's first image of a black hole",
-  "facility": "SMA",
-  "note": "New Facts (Claude) tab, 2026-11-28; lweb.cfa.harvard.edu/sma. Note the sheet separately credits a Hawai'i astronomer with the 2008 Bruno Rossi Prize for Chandra cluster cosmology (flyer) - either would work."
+  "text": "A Hawai'i astronomer won the 2008 Bruno Rossi Prize for Chandra work on galaxy cluster cosmology",
+  "facility": "Chandra",
+  "note": "Swapped off the SMA line on 2026-11-30: the facility banner now covers the SMA, so the old highlight repeated it word for word. Source is the SAO 'Chandra: Discovery in Every State' flyer, Hawai'i entry. The prize winner is not named on the flyer - worth naming them if you know who it was."
  },
  "KS": {
   "text": "A Kansas team uses Chandra to study aurorae on Jupiter, and to assess how stars affect the habitability of their planets",

@@ -148,6 +148,20 @@
               <path d="M4.5 4.5 L11.5 11.5 M11.5 4.5 L4.5 11.5" />
             </svg>
           </button>
+          <!-- Facility banner for the handful of states where SAO is on the
+               ground. Deliberately above the state name: "we are here" should
+               land before any numbers. Populated from
+               assets/data/state_facilities.json, hidden for every other state.
+               Nothing in here is a heading — the card's only heading is the h2
+               below, so adding this above it cannot break heading order. -->
+          <figure class="statcard-facility" hidden>
+            <img alt="" width="660" height="280">
+            <figcaption>
+              <span class="statcard-facility-kicker"></span>
+              <span class="statcard-facility-name"></span>
+              <span class="statcard-facility-text"></span>
+            </figcaption>
+          </figure>
           <header class="statcard-head">
             <!-- h2, not h3: this page's only heading above it is the h1 in
                  .section-head, so an h3 here skips a level (axe heading-order).

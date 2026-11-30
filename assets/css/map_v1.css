@@ -294,6 +294,65 @@
   fill: none;
 }
 
+/* ---------- Facility banner ----------
+   Full-bleed photograph at the top of the card for the few states where SAO
+   is physically present. It cancels the card's padding with negative margins
+   rather than the card using overflow:hidden — the card's little pointer
+   arrow is an ::before sitting OUTSIDE its box, and overflow:hidden would
+   clip it away. Hence the explicit top corner radii, matched to the card. */
+
+.statcard-facility {
+  margin: -1rem -1.1rem .75rem;
+}
+
+.statcard-facility img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 660 / 280;
+  object-fit: cover;
+  border-radius: 17px 17px 0 0;
+  /* Melt the photo into the card, the same gesture .impact-acc-art uses on
+     the main page. The caption then reads as part of the image, not as a
+     caption stuck under a hard edge. */
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, #000 78%, rgba(0, 0, 0, 0) 100%);
+}
+
+.statcard-facility figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: .12rem;
+  padding: 0 1.1rem;
+  /* Tuck the text just into the faded foot of the photograph. Pull it any
+     further and the fade has to start higher, which eats the subject — the
+     VERITAS dish and the SMA antennas both sit low in their frames. */
+  margin-top: -.9rem;
+  position: relative;
+}
+
+.statcard-facility-kicker {
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--si-yellow);
+}
+
+.statcard-facility-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.statcard-facility-text {
+  font-size: .76rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .62);
+}
+
 .statcard-head {
   padding-right: 1.6rem;
   margin-bottom: .7rem;
@@ -467,6 +526,11 @@
 
   .statcard::before {
     display: none;
+  }
+
+  /* The sheet's corners are 20px, not the card's 18px. */
+  .statcard-facility img {
+    border-radius: 19px 19px 0 0;
   }
 
   /* On touch there is no hover, so every card is a pinned one. */

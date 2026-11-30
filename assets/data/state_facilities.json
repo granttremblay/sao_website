@@ -1,0 +1,53 @@
+{
+ "_README": [
+  "States where SAO itself has a presence on the ground. The map's stat card shows these as a",
+  "banner photograph above everything else, so a visitor sees 'we are here' before any numbers.",
+  "",
+  "This is a short, deliberate list. It is not for states where SAO funds work or where an",
+  "astronomer uses our data — that is what the science highlight and the spend figure already",
+  "say. Add an entry only where SAO (or the Smithsonian) operates the place itself, or the",
+  "banner stops meaning anything.",
+  "",
+  "Banners live in assets/images/facilities/ at 660x280 (2x the card's 330px width). Masters go",
+  "in facilities/originals/, which is gitignored. Regenerate with the recipe in the README.",
+  "",
+  "'credit' is shown under the card the same way the state-fill credit is, and is blank until",
+  "the photographers are confirmed."
+ ],
+
+ "AZ": {
+  "file": "az.jpg",
+  "kicker": "SAO operates here",
+  "name": "Fred Lawrence Whipple Observatory",
+  "text": "On Mount Hopkins, Arizona — SAO's largest field installation, home to the MMT and the VERITAS gamma-ray array.",
+  "alt": "A VERITAS gamma-ray telescope at the Fred Lawrence Whipple Observatory under the Milky Way",
+  "credit": ""
+ },
+
+ "HI": {
+  "file": "hi.jpg",
+  "kicker": "SAO operates here",
+  "name": "The Submillimeter Array",
+  "text": "Eight antennas near the summit of Maunakea, Hawai'i, run with the Academia Sinica Institute of Astronomy and Astrophysics — and part of the Event Horizon Telescope.",
+  "alt": "The eight antennas of the Submillimeter Array on the red cinder slopes of Maunakea",
+  "credit": ""
+ },
+
+ "MA": {
+  "file": "ma.jpg",
+  "kicker": "SAO headquarters",
+  "name": "60 Garden Street, Cambridge",
+  "text": "SAO is headquartered here, together with the Harvard College Observatory, as the Center for Astrophysics | Harvard & Smithsonian.",
+  "alt": "The Center for Astrophysics sign at 60 Garden Street, Cambridge, Massachusetts",
+  "credit": ""
+ },
+
+ "DC": {
+  "file": "dc.jpg",
+  "kicker": "Smithsonian headquarters",
+  "name": "The Smithsonian Castle",
+  "text": "SAO is a research unit of the Smithsonian Institution, whose headquarters stands on the National Mall.",
+  "alt": "The red sandstone Smithsonian Castle on the National Mall",
+  "credit": ""
+ }
+}

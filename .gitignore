@@ -32,6 +32,9 @@ assets/images/states/*.webp
 assets/images/states/*.tif
 assets/images/states/*.tiff
 assets/images/states/originals/
+# Facility banner masters — only the optimized 660x280 .jpg ships.
+assets/images/facilities/originals/
+
 # Review sheet built by assets/scripts/contact_sheet.py — a working tool, and it
 # must not deploy to Pages.
 assets/images/states/contact-sheet.html

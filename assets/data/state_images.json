@@ -49,12 +49,12 @@
   "focus": "50% 50%"
  },
  "DC": {
-  "file": "dc.jpg",
-  "credit": "The pulsar PSR J2030+4415. Credit: NASA/CXC/Stanford Univ./M. de Vries",
-  "alt": "The pulsar PSR J2030+4415, a Chandra X-ray Observatory image",
-  "source": "https://chandra.harvard.edu/photo/2022/j2030/",
-  "zoom": "0.68",
-  "focus": "center"
+  "file": "dc.svg",
+  "zoom": "1.0",
+  "focus": "center",
+  "credit": "The Smithsonian sunburst.",
+  "alt": "The Smithsonian Institution sunburst mark",
+  "source": "assets/favicon.svg"
  },
  "DE": {
   "file": "de.jpg",
