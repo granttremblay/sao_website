@@ -11,6 +11,7 @@
 #   ./assets/scripts/add_state_images.sh AZ TX      # just these two
 #   ./assets/scripts/add_state_images.sh --force AZ # re-process one that exists
 #   ZOOM_OVERRIDES="FL=0.45 AZ=1.0" ./assets/scripts/add_state_images.sh --force FL AZ
+#   ./assets/scripts/add_state_images.sh --spec   # per-state target sizes, then stop
 #
 # For each master it crops to that state's own aspect ratio on the Albers USA
 # projection (read from assets/data/us_states.json), scales it to the size the
@@ -61,9 +62,14 @@ ZOOM=0.68
 # This is the same idea as the `focus` key on HERO_MANIFEST entries.
 
 FORCE=0
+SPEC=0
 ARGS=()
 for arg in "$@"; do
-  if [[ "$arg" == "--force" ]]; then FORCE=1; else ARGS+=("$arg"); fi
+  case "$arg" in
+    --force) FORCE=1 ;;
+    --spec)  SPEC=1 ;;
+    *)       ARGS+=("$arg") ;;
+  esac
 done
 
 if [[ ! -d "$SRC_DIR" ]]; then
@@ -76,6 +82,38 @@ if [[ ! -f "$GEOMETRY" ]]; then
 fi
 
 mkdir -p "$OUT_DIR"
+
+# --spec: print what each state actually needs, then stop. Use this when
+# preparing replacement artwork -- it is the authoritative answer to "what size
+# should I export?", computed from the real geometry rather than guessed.
+if [[ $SPEC -eq 1 ]]; then
+  python3 - "$GEOMETRY" "$DENSITY" "$MIN_W" "$MAX_W" "$ZOOM" <<'SPEC_PY'
+import json, sys
+geometry, density, min_w, max_w, zoom = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5])
+rows = []
+for s in json.load(open(geometry)):
+    _, _, bw, bh = s["bbox"]
+    w = max(min_w, min(max_w, round(bw * density)))
+    h = max(1, round(w * bh / bw))
+    rows.append((s["abbr"], w, h, bw / bh, round(max(w, h) / zoom)))
+rows.sort(key=lambda r: -r[1] * r[2])
+print()
+print(f"Per-state render targets (density {density} px/unit, zoom {zoom}).")
+print("'rendered' is the exact pixel box that ships. 'aspect' is w/h -- match it")
+print("if you want to control the framing yourself; ignore it and the script")
+print("centre-crops to it for you. 'master >=' is the smallest useful source.")
+print()
+print(f"{'':5}{'rendered':>12}{'aspect':>9}{'master >=':>11}")
+for abbr, w, h, ar, need in rows:
+    print(f"{abbr:5}{str(w) + 'x' + str(h):>12}{ar:9.2f}{need:>11}")
+print()
+print(f"Largest master any state can use: {max(r[4] for r in rows)}px on the long edge.")
+print("Beyond ~1600px is headroom for a future density bump, not detail that")
+print("reaches the page today.")
+SPEC_PY
+  exit 0
+fi
+
 command -v sips >/dev/null || { echo "sips not found (this script is macOS-only)." >&2; exit 1; }
 
 # Which abbreviations to process.
@@ -95,10 +133,10 @@ fi
 PROCESSED=()
 for abbr in "${TARGETS[@]}"; do
   abbr="$(echo "$abbr" | tr '[:lower:]' '[:upper:]')"
-  master=""
-  for ext in jpg jpeg JPG JPEG png PNG tif tiff heic; do
-    if [[ -f "$SRC_DIR/$abbr.$ext" ]]; then master="$SRC_DIR/$abbr.$ext"; break; fi
-  done
+  # Case-insensitive match on any extension sips can open, so AZ.PNG, az.jpeg
+  # and AZ.HEIC all work without the caller having to think about it.
+  master="$(find "$SRC_DIR" -maxdepth 1 -type f -iname "$abbr.*" \
+    ! -iname "*.md" ! -iname "*.txt" ! -iname ".*" 2>/dev/null | sort | head -1)"
   if [[ -z "$master" ]]; then
     echo "  skip $abbr — no master in $SRC_DIR" >&2
     continue

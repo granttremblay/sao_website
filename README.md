@@ -743,6 +743,37 @@ It crops each image to that state's own aspect ratio on the projection, scales i
 the state actually renders at (Rhode Island gets ~96px, Texas ~420px), writes
 `assets/images/states/<abbr>.jpg`, and merges an entry into `state_images.json`.
 
+#### What size to supply
+
+Run `./assets/scripts/add_state_images.sh --spec` for the authoritative per-state table — it is
+computed from the real geometry, not guessed. The summary:
+
+- **There is no uniform aspect ratio, and you should not impose one.** Each state is cropped to
+  its own silhouette's bounding box, which ranges from **0.44** (New Jersey, tall) to **2.89**
+  (Tennessee, wide). A square master would be centre-cropped to those shapes anyway, so a
+  uniform export just throws away pixels you chose.
+- **The biggest box that ships is 535×287** (Alaska); Texas is 517×508. Seven small states
+  (CT, DC, DE, NH, NJ, RI, VT) clamp at the 96px floor.
+- **The largest master any state can use today is ~790px on the long edge.** 1600px gives
+  comfortable headroom for a future density bump; beyond that is storage, not detail.
+- Masters live in `assets/images/states/originals/`, which is **gitignored**, so their size
+  never touches the repo. Keep them — they are what a re-render at a different density needs.
+
+Any format `sips` opens works and the match is case-insensitive: `AZ.jpg`, `az.png`, `AZ.HEIC`,
+`TX.tif` are all fine. Export sRGB.
+
+**Illustrator is the wrong tool for photographs** — it would only be a crop-and-resize UI with a
+lossy re-export in the middle. Drop the full-size photo in and let the script crop. Illustrator
+*is* the right tool if you are compositing (a facility shot with a logo, a label, a montage); in
+that case name each artboard by postal abbreviation and use File → Export → Export for Screens,
+which writes `AZ.png`, `TX.png`, … straight into the naming convention. Export at the `rendered`
+size from `--spec`, or any multiple of it.
+
+**Framing beats resolution here.** The script centre-crops, and for a lot of astronomical images
+the subject is not centred — that is what `ZOOM_OVERRIDES` and `FOCUS_OVERRIDES` exist for, and
+why Florida needed `FL=0.32` with `FL=left`. If you are preparing art deliberately, pre-crop it
+to the state's aspect from `--spec` and the script will pass it through essentially untouched.
+
 **The merge is non-destructive**: an existing entry keeps its `credit` and `alt` exactly as
 written and only `file` is touched, so a full `--force` regeneration of all 51 images cannot
 lose a credit. This is why the manifest is JSON rather than a `STATE_IMAGES` object inside
