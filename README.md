@@ -50,7 +50,8 @@ assets/
     add_hero_images.sh      Hero backdrop image pipeline (see below)
     add_discovery_images.sh Our Top Discoveries image pipeline (see below)
     add_logo.sh             Partner/mission logo pipeline + --logo-h knob (see below)
-    add_state_images.sh     State map fill pipeline (see below)
+    add_state_images.sh     State map fill pipeline (see below); --spec prints target sizes
+    contact_sheet.py        Builds a review sheet of all 51 state fills (see below)
     update_news.py          CfA news feed scraper (see below)
     update_state_data.py    Pulls the "SAO Across America" sheet into states.json (see below)
     refresh_news.sh         Cron wrapper for update_news.py (self-hosted deploys)
@@ -740,7 +741,7 @@ Drop a master into `assets/images/states/originals/` named by postal abbreviatio
 ```
 
 It crops each image to that state's own aspect ratio on the projection, scales it to the size
-the state actually renders at (Rhode Island gets ~96px, Texas ~420px), writes
+the state actually renders at (Rhode Island gets 120px, Texas 634px), writes
 `assets/images/states/<abbr>.jpg`, and merges an entry into `state_images.json`.
 
 #### What size to supply
@@ -752,10 +753,10 @@ computed from the real geometry, not guessed. The summary:
   its own silhouette's bounding box, which ranges from **0.44** (New Jersey, tall) to **2.89**
   (Tennessee, wide). A square master would be centre-cropped to those shapes anyway, so a
   uniform export just throws away pixels you chose.
-- **The biggest box that ships is 535×287** (Alaska); Texas is 517×508. Seven small states
-  (CT, DC, DE, NH, NJ, RI, VT) clamp at the 96px floor.
-- **The largest master any state can use today is ~790px on the long edge.** 1600px gives
-  comfortable headroom for a future density bump; beyond that is storage, not detail.
+- **The biggest box that ships is 657×352** (Alaska); Texas is 634×623. Seven small states
+  (CT, DC, DE, NH, NJ, RI, VT) clamp at the 120px floor.
+- **The largest master any state can use today is ~970px on the long edge.** 1600px gives
+  comfortable headroom; beyond that is storage, not detail.
 - Masters live in `assets/images/states/originals/`, which is **gitignored**, so their size
   never touches the repo. Keep them — they are what a re-render at a different density needs.
 
@@ -781,20 +782,50 @@ lose a credit. This is why the manifest is JSON rather than a `STATE_IMAGES` obj
 code around hand-written prose to update it, which is exactly how `add_hero_images.sh` once
 destroyed credits. Don't "unify" this back into the JS.
 
-The whole set is currently **~0.82MB for 51 images**; the script warns past ~1.6MB. Lower
+The whole set is currently **1.14MB for 51 images**; the script warns past ~1.6MB. Lower
 `DENSITY` or `QUALITY` in the script if you blow through it.
 
-Two knobs, both environment variables, because most Chandra frames are a small bright object
-in a wide field of black sky — scale the whole frame into a state and the state reads as a
-hole in the map:
+`DENSITY` is 2.7 px per projection unit — a true 2x for Retina, since the map is ~1280 CSS px
+wide for a 960-unit viewBox. It was 2.2 until the artwork was replaced wholesale. **Cost goes as
+the square of this number**, and `MIN_W`/`MAX_W` must scale with it or the clamps silently eat
+the increase: at 2.7 Alaska wants 656px and would have been cut back to the old 560 ceiling,
+and the seven smallest states would have stayed at the old 96px floor.
 
-- `ZOOM` (default `0.68`) crops into the centre before the cover-resize. Override per state:
-  `ZOOM_OVERRIDES="FL=0.32 AZ=0.55"`.
-- `FOCUS_OVERRIDES="FL=left"` moves that crop off-centre (`left|right|top|bottom|center`),
-  the same idea as `focus` on a `HERO_MANIFEST` entry. The Chandra launch photograph is the
-  reason this exists: the shuttle is hard left with 60% black sky to the right, so a centred
-  crop of it is a literally black rectangle (mean luminance 1.6/255 — it looked like Florida
-  had been deleted from the map).
+Two crop knobs, because most Chandra frames are a small bright object in a wide field of black
+sky — scale the whole frame into a state and the state reads as a hole in the map:
+
+- `zoom` (default `0.68`) crops into the subject before the cover-resize.
+- `focus` (`left|right|top|bottom|center`) moves that crop off-centre, the same idea as `focus`
+  on a `HERO_MANIFEST` entry. The Chandra launch photograph is the reason it exists: the shuttle
+  is hard left with 60% black sky to the right, so a centred crop of it is a literally black
+  rectangle (mean luminance 1.6/255 — it looked like Florida had been deleted from the map).
+
+**Both are stored per state in `state_images.json` and are what make a regeneration
+reproducible.** Edit them there to re-frame a state, or pass `ZOOM_OVERRIDES="FL=0.32"` /
+`FOCUS_OVERRIDES="FL=left"` to experiment — whatever wins is written back to the manifest, so
+the next run reproduces this one. They were environment-only at first, which meant the settings
+that rescued Florida lived in nothing but a shell history and the next innocent `--force`
+silently reverted it to a black rectangle. Verified: a `--force` with no environment variables
+now reproduces every image byte-for-byte.
+
+#### Reviewing the whole set
+
+```bash
+python3 assets/scripts/contact_sheet.py
+open assets/images/states/contact-sheet.html
+```
+
+Builds a review sheet showing every state twice: in its real silhouette with the real pattern
+fill (exactly what ships) and as the flat crop. If the silhouette looks wrong but the crop looks
+fine, the fix is `zoom`/`focus`, not a new photograph. Each card carries the credit, the pixel
+box, the crop settings and a mean-luminance badge measured in the browser; you can tick states
+and it hands back a paste-ready `add_state_images.sh --force …` command. The output is
+gitignored — it is a tool, and it must not deploy to Pages.
+
+**A trap when checking the map in the preview pane:** the pane sometimes stops repainting and
+shows a stale frame, which looks exactly like every state having lost its fill. It is not real —
+`getComputedStyle(path).fill` will happily report the right `url(#fill-XX)` while the pixels show
+navy. Force a relayout (resize the viewport) before believing a screenshot of this page.
 
 To check whether a new fill is too dark, measure it rather than squinting — paste into the
 console on the page:

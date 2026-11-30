@@ -37,12 +37,16 @@ GEOMETRY="$ROOT/assets/data/us_states.json"
 MANIFEST="$ROOT/assets/data/state_images.json"
 
 # Pixels per projection unit. The map is ~1280 CSS px wide for a 960-unit
-# viewBox (1.33 px/unit), so 2.2 leaves headroom for denser displays without
-# shipping a full 2x of every state. Raise it and the page gets heavier fast:
-# the budget is the whole set under ~1.6MB.
-DENSITY=2.2
-MIN_W=96      # below this even Rhode Island looks like a smudge
-MAX_W=560     # above this Texas and California dominate the page weight
+# viewBox, i.e. 1.33 px/unit, so 2.7 is a true 2x for Retina. It was 2.2
+# (~1.65x) until the art was replaced wholesale and it was worth paying for.
+# Raise it further and the page gets heavier fast — cost goes as the SQUARE of
+# this number, and the budget is the whole set under ~1.6MB.
+# MIN_W and MAX_W must scale with it, or the clamps silently eat the increase:
+# at 2.7 Alaska wants 656px and would have been cut back to the old 560 ceiling,
+# and the seven smallest states would have sat at the old 96px floor.
+DENSITY=2.7
+MIN_W=120     # below this even Rhode Island looks like a smudge
+MAX_W=700     # above this Texas and Alaska dominate the page weight
 QUALITY=72
 
 # Fraction of the master kept before the cover-crop. Most Chandra frames are a
@@ -131,6 +135,7 @@ fi
 [[ ${#TARGETS[@]} -gt 0 ]] || { echo "No masters found in $SRC_DIR"; exit 0; }
 
 PROCESSED=()
+CROP_SETTINGS=()
 for abbr in "${TARGETS[@]}"; do
   abbr="$(echo "$abbr" | tr '[:lower:]' '[:upper:]')"
   # Case-insensitive match on any extension sips can open, so AZ.PNG, az.jpeg
@@ -165,16 +170,36 @@ PY
   tmp="$(mktemp -t state_img).jpg"
   cp "$master" "$tmp"
 
-  # Per-state zoom override: "AZ=1.0 FL=0.5" in ZOOM_OVERRIDES.
-  zoom="$ZOOM"
+  # Crop settings resolve in three steps, weakest first:
+  #   1. the ZOOM / "center" defaults at the top of this file
+  #   2. whatever is already recorded for this state in state_images.json
+  #   3. ZOOM_OVERRIDES / FOCUS_OVERRIDES from the environment
+  # Step 2 is what makes a regeneration reproducible. Florida needs a 0.32
+  # crop anchored left or it renders as a black rectangle; before these were
+  # persisted they lived only in whatever shell command last ran, so a later
+  # `--force` silently undid them. Whatever wins here is written back to the
+  # manifest at the end, so the next run reproduces this one exactly.
+  read -r zoom focus < <(python3 - "$MANIFEST" "$abbr" "$ZOOM" <<'CROP_PY'
+import json, pathlib, sys
+manifest_path, abbr, default_zoom = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+entry = {}
+if manifest_path.exists():
+    try:
+        entry = json.loads(manifest_path.read_text()).get(abbr, {}) or {}
+    except json.JSONDecodeError:
+        entry = {}
+print(entry.get("zoom", default_zoom), entry.get("focus", "center"))
+CROP_PY
+)
+
   for pair in ${ZOOM_OVERRIDES:-}; do
     if [[ "${pair%%=*}" == "$abbr" ]]; then zoom="${pair##*=}"; fi
   done
-
-  focus="center"
   for pair in ${FOCUS_OVERRIDES:-}; do
     if [[ "${pair%%=*}" == "$abbr" ]]; then focus="${pair##*=}"; fi
   done
+
+  CROP_SETTINGS+=("$abbr=$zoom=$focus")
 
   # Crop into the subject before the cover-resize.
   if [[ "$zoom" != "1.0" && "$zoom" != "1" ]]; then
@@ -218,12 +243,13 @@ done
 [[ ${#PROCESSED[@]} -gt 0 ]] || { echo "Nothing processed."; exit 0; }
 
 # Merge into the manifest, preserving every hand-written field.
-python3 - "$MANIFEST" "$OUT_DIR" "${PROCESSED[@]}" <<'PY'
+python3 - "$MANIFEST" "$OUT_DIR" "${CROP_SETTINGS[@]}" <<'PY'
 import json, os, pathlib, sys
 
 manifest_path = pathlib.Path(sys.argv[1])
 out_dir = pathlib.Path(sys.argv[2])
-processed = sys.argv[3:]
+# "AZ=0.55=left" per entry: the crop that actually produced this image.
+crop_settings = [spec.split("=") for spec in sys.argv[3:]]
 
 manifest = {}
 if manifest_path.exists():
@@ -235,9 +261,15 @@ if manifest_path.exists():
         sys.exit(f"ERROR: {manifest_path} is not valid JSON ({exc}). Nothing written.")
 
 blank = []
-for abbr in processed:
+processed = []
+for abbr, zoom, focus in crop_settings:
+    processed.append(abbr)
     entry = manifest.get(abbr, {})
     entry["file"] = f"{abbr.lower()}.jpg"
+    # Recorded so the next run reproduces this crop without anyone having to
+    # remember the command line. Edit these by hand to re-frame a state.
+    entry["zoom"] = zoom
+    entry["focus"] = focus
     entry.setdefault("credit", "")
     entry.setdefault("alt", "")
     manifest[abbr] = entry
