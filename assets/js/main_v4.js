@@ -52,7 +52,10 @@
   // the closed overlay briefly flashes in before animating back out. Kill
   // the transition for exactly the one recalc where the breakpoint flips,
   // so the closed state snaps in instantly instead of animating.
-  const navBreakpoint = window.matchMedia("(max-width: 760px)");
+  // Must match the hamburger breakpoint in style_v6.css (currently 1099px).
+  // It is NOT the 760px phone-layout breakpoint, and was wrong at 760 for as
+  // long as the hamburger sat at 880. Change the CSS and you change this.
+  const navBreakpoint = window.matchMedia("(max-width: 1099px)");
   const suppressNavTransition = () => {
     nav.style.transition = "none";
     requestAnimationFrame(() => requestAnimationFrame(() => { nav.style.transition = ""; }));

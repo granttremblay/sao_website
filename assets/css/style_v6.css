@@ -208,11 +208,11 @@ a {
 /* No auto margin here, and none on .brand either — the header's plain
    `space-between` already lands every case correctly now that the source order is
    nav-then-logo:
-     >1200px      in flow: [nav, brand]     -> nav left, logo right
-     881-1200px   .brand is display:none    -> nav is the lone item, and a lone
+     >=1380px     in flow: [nav, brand]     -> nav left, logo right
+     1100-1379px  .brand is display:none    -> nav is the lone item, and a lone
                   space-between item sits at the START, i.e. left. That used to be
                   the bug this rule worked around; with nav-left it is the goal.
-     <=880px      .site-nav is position:fixed inset:0, so the in-flow items are
+     <=1099px     .site-nav is position:fixed inset:0, so the in-flow items are
                   [brand, toggle] -> logo left, hamburger right, unchanged.
    An auto margin on .brand would break that last case by shoving the logo up
    against the hamburger. */
@@ -274,15 +274,24 @@ a {
   display: none;
 }
 
-/* The full nav row and the scroll-in logo don't both fit until ~1200px: the nav
-   needs ~900px (five section links + Careers + the "Support SAO" CTA), the
-   horizontal lockup ~215px (176px once .scrolled shrinks it — and the logo only
-   ever shows while scrolled), plus the header's own padding. Measured at 1151px
-   the two cleared each other by just 16px, so the bound moved 1150 → 1200 when
-   the CTA gained " SAO"; re-measure it if this label changes again.
-   The hamburger takes over at/below 880px (the nav row alone needs ~825px to sit
-   uncramped), so in the band between, one of them has to give — and it's the
-   logo, a decorative echo of the hero lockup, rather than the nav.
+/* The full nav row and the scroll-in logo don't both fit until 1380px: the nav
+   needs ~1005px (six section links incl. "Across America", plus Careers and the
+   "Support SAO" CTA), the horizontal lockup ~218px (184px once .scrolled shrinks
+   it — and the logo only ever shows while scrolled), plus the header's padding.
+   History, because this bound keeps moving and each move was a measurement, not
+   a guess: 1150 → 1200 when the CTA gained " SAO" (16px clearance at 1151px),
+   then 1200 → 1380 when "Across America" was added (that link costs ~130px with
+   its gap, and at 1340px the logo and nav cleared each other by only 18px).
+   Measured scrolled at 1380px: 51px nav/logo clearance, logo right edge 48px
+   inside the viewport. RE-MEASURE SCROLLED, not at page top — the lockup is
+   34px narrower once .scrolled shrinks it, and the scrolled state is the only
+   one in which the logo is ever visible.
+   The hamburger takes over at/below 1099px (below that the Support CTA runs off
+   the right edge), so in the band between, one of them has to give — and it's
+   the logo, a decorative echo of the hero lockup, rather than the nav.
+   The band is now wide enough that a 1280px or 1366px laptop never sees the
+   header lockup. That is the price of the sixth nav link; if you want it back,
+   the lever is a shorter label somewhere in the row, not a narrower band.
    This matters at the top of the page too, not just once scrolled: `visibility:
    hidden` still reserves the layout box, so .brand holds its full width even
    while invisible and squeezes the nav either way.
@@ -294,7 +303,7 @@ a {
    just the Support CTA.
    Hide .brand itself, not .brand-logo: an <a> whose only content is a
    display:none image is a focusable link with no accessible name. */
-@media (min-width: 881px) and (max-width: 1200px) {
+@media (min-width: 1100px) and (max-width: 1379px) {
   .brand {
     display: none;
   }
@@ -1995,9 +2004,17 @@ a {
   }
 }
 
-/* ---------- Mobile nav ---------- */
+/* ---------- Mobile nav ----------
+   1099px, not a phone width: the nav row is eight items wide and simply needs
+   that much room. Re-measure this whenever a label changes (see the band note
+   above) -- it has already moved twice, 760 -> 880 when "Careers" was added
+   and 880 -> 1100 when "Across America" was. Below 1100 the Support CTA ran
+   off the right edge.
+   main_v4.js reads the SAME number in navBreakpoint for its transition
+   suppression. Change one and you must change the other, or crossing the
+   breakpoint mid-resize flashes the closed overlay in and back out. */
 
-@media (max-width: 880px) {
+@media (max-width: 1099px) {
   .nav-toggle {
     display: flex;
     flex-direction: column;
@@ -2057,8 +2074,9 @@ a {
 }
 
 /* Timeline and stats collapse to a single column on real phones — kept at the
-   original 760px breakpoint, independent of the wider 880px nav-hamburger
-   breakpoint above (which had to grow when the Careers link widened the nav). */
+   original 760px breakpoint, independent of the much wider 1099px nav-hamburger
+   breakpoint above (which has had to grow twice now, first when the Careers
+   link widened the nav and again for "Across America"). */
 @media (max-width: 760px) {
   .timeline-item {
     grid-template-columns: 1fr;

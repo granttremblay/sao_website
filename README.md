@@ -597,8 +597,29 @@ Two traps when judging a new frame:
 or arrowing onto) one lifts it out of the map and opens a card with that state's STARS
 reach, SAO in-state spending and a representative science result. It shares the header,
 footer and `style_v6.css` with `index.html` and adds `assets/css/map_v1.css` +
-`assets/js/map_v1.js`. **It is not linked from the nav yet** — add a link when you want it
-discoverable.
+`assets/js/map_v1.js`. It is linked from the primary nav on both pages as **Across America**
+(with `aria-current="page"` on its own page).
+
+**That nav link cost two breakpoints.** The row was already full — CLAUDE.md warned there was
+"little left to give" — so adding a sixth section link (~130px with its gap) pushed the nav to
+~1005px and broke both header regimes: below ~1060px the Support CTA ran off the right edge,
+and the logo overflowed the viewport at 1300px and even 1210px. Both bounds were re-measured
+**scrolled** (the lockup is 34px narrower once `.scrolled` shrinks it, and scrolled is the only
+state in which the logo is ever visible) and moved:
+
+| | before | now | measured |
+| --- | --- | --- | --- |
+| Hamburger takes over | ≤880px | ≤1099px | 52px nav spare at 1100px; only 20px at 1060px |
+| `.brand` hidden band | 881–1200px | 1100–1379px | 51px nav/logo clearance and a 48px right margin at 1380px; 18px clearance at 1340px |
+
+`main_v4.js`'s `navBreakpoint` was also moved to 1099px to match. It had been sitting at 760px
+while the hamburger was at 880px — already wrong, and it suppresses the nav transition across
+exactly that boundary, so a mismatch flashes the closed overlay in and back out when you cross
+it mid-resize. **Change the CSS breakpoint and you must change that line too.**
+
+The visible cost: the band is now wide enough that a 1280px or 1366px laptop never sees the
+header lockup. If you want it back, the lever is a shorter label somewhere in the row (the
+longest by far is "The Center for Astrophysics"), not a narrower band.
 
 `main_v4.js` runs on this page too and is deliberately untouched: it already guards every
 section it cannot find, and its `.hero-logo` branch has an `else` that reveals the header
