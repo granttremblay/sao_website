@@ -208,11 +208,11 @@ a {
 /* No auto margin here, and none on .brand either — the header's plain
    `space-between` already lands every case correctly now that the source order is
    nav-then-logo:
-     >=1380px     in flow: [nav, brand]     -> nav left, logo right
-     1100-1379px  .brand is display:none    -> nav is the lone item, and a lone
+     >1200px      in flow: [nav, brand]     -> nav left, logo right
+     881-1200px   .brand is display:none    -> nav is the lone item, and a lone
                   space-between item sits at the START, i.e. left. That used to be
                   the bug this rule worked around; with nav-left it is the goal.
-     <=1099px     .site-nav is position:fixed inset:0, so the in-flow items are
+     <=880px      .site-nav is position:fixed inset:0, so the in-flow items are
                   [brand, toggle] -> logo left, hamburger right, unchanged.
    An auto margin on .brand would break that last case by shoving the logo up
    against the hamburger. */
@@ -270,28 +270,183 @@ a {
   display: none;
 }
 
+/* ---------- Nav dropdown (the Impact group) ----------
+   "Impact" is a <button> disclosure holding the Impact section and the Across
+   America map, rather than two top-level links. That is a width decision: a
+   sixth top-level item cost ~130px with its gap and pushed the hamburger
+   breakpoint to 1099px and the logo-hidden band to 1379px, which hid the
+   header lockup on ordinary 1366px laptops. Folding it in put both bounds back.
+
+   It is a button, not a link-that-also-toggles: a control that both navigates
+   and expands has no good keyboard story. The section's own destination is the
+   first item in the panel ("Our Impact"), so nothing became unreachable.
+
+   NO-JS is handled in the MARKUP, not here: a <noscript> block in the nav
+   supplies two plain links and a <noscript><style> in the head hides this
+   group. That is deliberate. The obvious CSS answer — open the panel on
+   :focus-within — cannot work, because the closed panel is visibility:hidden
+   and a visibility:hidden element is not focusable, so focus can never get
+   inside it to satisfy the selector. Tested: .focus() on a panel link is a
+   no-op while it is hidden. Don't re-add a :focus-within rule thinking it
+   buys keyboard support; it is unreachable by construction.
+
+   The :hover rule below IS worth keeping, and is scoped to
+   .nav-group:not(.js). main_v4.js adds .js and takes over, so the only time
+   that rule applies is when scripts are enabled but main_v4.js never ran —
+   a syntax error in that file, which has happened here before and blanks the
+   whole site. In that state the menu still works for a mouse. Keep the two
+   mechanisms mutually exclusive: without the :not(.js) scoping the panel
+   could sit visibly open while its button still reported
+   aria-expanded="false". */
+
+.nav-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Must read as one of the links beside it: same size, weight, tracking, colour
+   and underline behaviour. A <button> inherits none of that. */
+.nav-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  position: relative;
+  margin: 0;
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: inherit;
+  color: rgba(255, 255, 255, .85);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .5s ease;
+}
+
+.nav-group-toggle .icon-chevron {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.2;
+  transition: transform .25s ease;
+}
+
+.nav-group.is-open .nav-group-toggle .icon-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-group-toggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--si-yellow);
+  transition: width .25s ease;
+}
+
+.nav-group-toggle:hover::after,
+.nav-group.is-open .nav-group-toggle::after {
+  width: 100%;
+}
+
+/* The page currently open lives inside this group — keep the parent marked. */
+.nav-group.is-current .nav-group-toggle::after {
+  width: 100%;
+  background: rgba(255, 205, 0, .45);
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -.9rem;
+  z-index: 5;
+  min-width: 210px;
+  padding: .5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  background: rgba(5, 13, 36, .97);
+  border: 1px solid rgba(135, 170, 240, .22);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  /* visibility, not display: keeps the closed panel out of the tab order while
+     still allowing it to transition. Same device as the mobile overlay. */
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s .18s;
+}
+
+/* Invisible bridge across the 14px gap, so travelling from the button down to
+   the panel does not cross un-hovered space and snap it shut. */
+.nav-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.nav-group:not(.js):hover .nav-menu,
+.nav-group.is-open .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.site-nav .nav-menu a {
+  font-size: .9rem;
+  padding: .5rem .7rem;
+  border-radius: 9px;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+
+/* The sliding yellow underline belongs to the top row, not to panel items. */
+.site-nav .nav-menu a::after {
+  display: none;
+}
+
+.site-nav .nav-menu a:hover {
+  background: rgba(255, 255, 255, .08);
+  color: var(--white);
+}
+
+.site-nav .nav-menu a[aria-current="page"] {
+  color: var(--si-yellow);
+}
+
 .nav-toggle {
   display: none;
 }
 
-/* The full nav row and the scroll-in logo don't both fit until 1380px: the nav
-   needs ~1005px (six section links incl. "Across America", plus Careers and the
+/* The full nav row and the scroll-in logo don't both fit until ~1200px: the nav
+   needs ~890px (four section links, the Impact dropdown button, Careers and the
    "Support SAO" CTA), the horizontal lockup ~218px (184px once .scrolled shrinks
    it — and the logo only ever shows while scrolled), plus the header's padding.
-   History, because this bound keeps moving and each move was a measurement, not
-   a guess: 1150 → 1200 when the CTA gained " SAO" (16px clearance at 1151px),
-   then 1200 → 1380 when "Across America" was added (that link costs ~130px with
-   its gap, and at 1340px the logo and nav cleared each other by only 18px).
-   Measured scrolled at 1380px: 51px nav/logo clearance, logo right edge 48px
-   inside the viewport. RE-MEASURE SCROLLED, not at page top — the lockup is
-   34px narrower once .scrolled shrinks it, and the scrolled state is the only
-   one in which the logo is ever visible.
-   The hamburger takes over at/below 1099px (below that the Support CTA runs off
-   the right edge), so in the band between, one of them has to give — and it's
+   History, because this bound keeps moving and every move was a measurement,
+   not a guess: 1150 → 1200 when the CTA gained " SAO" (16px clearance at
+   1151px); 1200 → 1380 when "Across America" joined as a sixth top-level link
+   (~130px with its gap, leaving only 18px clearance at 1340px); then back to
+   1200 when that link was folded into the Impact dropdown and gave the width
+   straight back.
+   RE-MEASURE SCROLLED, not at page top — the lockup is 34px narrower once
+   .scrolled shrinks it, and scrolled is the only state the logo is ever
+   visible in. Measuring unscrolled overstates the logo by 34px and will send
+   you chasing a bound that is wider than it needs to be.
+   The hamburger takes over at/below 880px (the nav row alone needs ~825px to
+   sit uncramped), so in the band between, one of them has to give — and it's
    the logo, a decorative echo of the hero lockup, rather than the nav.
-   The band is now wide enough that a 1280px or 1366px laptop never sees the
-   header lockup. That is the price of the sixth nav link; if you want it back,
-   the lever is a shorter label somewhere in the row, not a narrower band.
+   A SEVENTH top-level item will not fit: the row is at ~890px of the ~900px
+   this band allows. Hang it off the Impact dropdown, or add another group.
    This matters at the top of the page too, not just once scrolled: `visibility:
    hidden` still reserves the layout box, so .brand holds its full width even
    while invisible and squeezes the nav either way.
@@ -303,7 +458,7 @@ a {
    just the Support CTA.
    Hide .brand itself, not .brand-logo: an <a> whose only content is a
    display:none image is a focusable link with no accessible name. */
-@media (min-width: 1100px) and (max-width: 1379px) {
+@media (min-width: 881px) and (max-width: 1200px) {
   .brand {
     display: none;
   }
@@ -2005,16 +2160,16 @@ a {
 }
 
 /* ---------- Mobile nav ----------
-   1099px, not a phone width: the nav row is eight items wide and simply needs
-   that much room. Re-measure this whenever a label changes (see the band note
-   above) -- it has already moved twice, 760 -> 880 when "Careers" was added
-   and 880 -> 1100 when "Across America" was. Below 1100 the Support CTA ran
-   off the right edge.
+   880px, not a phone width: the nav row needs ~825px to sit uncramped, so the
+   hamburger has to take over well above phone sizes. Re-measure whenever a
+   label changes (see the band note above) — it went 760 -> 880 when "Careers"
+   was added, briefly to 1100 for a sixth top-level link, and back to 880 once
+   that link moved into the Impact dropdown.
    main_v4.js reads the SAME number in navBreakpoint for its transition
    suppression. Change one and you must change the other, or crossing the
    breakpoint mid-resize flashes the closed overlay in and back out. */
 
-@media (max-width: 1099px) {
+@media (max-width: 880px) {
   .nav-toggle {
     display: flex;
     flex-direction: column;
@@ -2068,15 +2223,57 @@ a {
     font-size: 1.3rem;
   }
 
+  /* The dropdown flattens into the overlay: no nested disclosure on touch,
+     where there is plenty of vertical room and a second tap to reveal two
+     links is just friction. The toggle goes away and its items join the
+     column as ordinary links.
+     These selectors are (0,2,0) and sit later in the file than the (0,1,0)
+     closed state on .nav-menu, so they win while the panel is shut. They
+     deliberately do NOT out-specify .nav-group.is-open .nav-menu (0,3,0) —
+     that rule only ever sets the panel visible, which is what we want here
+     anyway, so a group left open from a desktop width stays consistent. */
+  .nav-group {
+    flex-direction: column;
+    gap: 2.2rem;
+  }
+
+  .nav-group-toggle {
+    display: none;
+  }
+
+  .site-nav .nav-menu {
+    position: static;
+    min-width: 0;
+    padding: 0;
+    gap: 2.2rem;
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .site-nav .nav-menu::before {
+    display: none;
+  }
+
+  .site-nav .nav-menu a {
+    font-size: 1.3rem;
+    padding: 0;
+  }
+
   .brand-logo {
     height: 38px;
   }
 }
 
 /* Timeline and stats collapse to a single column on real phones — kept at the
-   original 760px breakpoint, independent of the much wider 1099px nav-hamburger
-   breakpoint above (which has had to grow twice now, first when the Careers
-   link widened the nav and again for "Across America"). */
+   original 760px breakpoint, independent of the wider 880px nav-hamburger
+   breakpoint above (which had to grow when the Careers link widened the nav). */
 @media (max-width: 760px) {
   .timeline-item {
     grid-template-columns: 1fr;

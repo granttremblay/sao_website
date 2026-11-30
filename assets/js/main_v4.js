@@ -52,15 +52,78 @@
   // the closed overlay briefly flashes in before animating back out. Kill
   // the transition for exactly the one recalc where the breakpoint flips,
   // so the closed state snaps in instantly instead of animating.
-  // Must match the hamburger breakpoint in style_v6.css (currently 1099px).
-  // It is NOT the 760px phone-layout breakpoint, and was wrong at 760 for as
-  // long as the hamburger sat at 880. Change the CSS and you change this.
-  const navBreakpoint = window.matchMedia("(max-width: 1099px)");
+  // Must match the hamburger breakpoint in style_v6.css (currently 880px).
+  // It is NOT the 760px phone-layout breakpoint — it sat at 760 for as long as
+  // the hamburger sat at 880, which meant the suppression fired at the wrong
+  // width and the closed overlay could flash on resize. Change the CSS
+  // breakpoint and you must change this with it.
+  const navBreakpoint = window.matchMedia("(max-width: 880px)");
   const suppressNavTransition = () => {
     nav.style.transition = "none";
     requestAnimationFrame(() => requestAnimationFrame(() => { nav.style.transition = ""; }));
   };
   navBreakpoint.addEventListener("change", suppressNavTransition);
+
+  /* ---------- Nav dropdown (the Impact group) ----------
+     The CSS already opens the panel on :hover / :focus-within for the no-JS
+     case, scoped to .nav-group:not(.js). Adding .js here switches that off and
+     takes over, so the panel's visible state and aria-expanded can never
+     disagree. Keep those two mechanisms mutually exclusive. */
+
+  for (const group of document.querySelectorAll(".nav-group")) {
+    const groupToggle = group.querySelector(".nav-group-toggle");
+    const menu = group.querySelector(".nav-menu");
+    if (!groupToggle || !menu) continue;
+
+    group.classList.add("js");
+
+    const setGroupOpen = (open) => {
+      group.classList.toggle("is-open", open);
+      groupToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    groupToggle.addEventListener("click", () => {
+      setGroupOpen(groupToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    // Mouse users expect a nav menu to fall open on hover. Guarded on
+    // pointerType because a touch tap also fires pointerenter, which would
+    // open the panel and then immediately have the click close it again.
+    group.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") setGroupOpen(true);
+    });
+    group.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") setGroupOpen(false);
+    });
+
+    group.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && group.classList.contains("is-open")) {
+        event.stopPropagation();
+        setGroupOpen(false);
+        groupToggle.focus();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setGroupOpen(true);
+        menu.querySelector("a")?.focus();
+      }
+    });
+
+    // Tabbing out of the group closes it. relatedTarget is the element
+    // receiving focus, and is null when focus leaves the document entirely.
+    group.addEventListener("focusout", (event) => {
+      if (!group.contains(event.relatedTarget)) setGroupOpen(false);
+    });
+
+    // Following a link inside the panel (including a same-page #hash, which
+    // fires no navigation) should put the menu away.
+    for (const link of menu.querySelectorAll("a")) {
+      link.addEventListener("click", () => setGroupOpen(false));
+    }
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!group.contains(event.target)) setGroupOpen(false);
+    });
+  }
 
   /* ---------- Scroll-reveal ---------- */
 

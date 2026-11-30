@@ -37,6 +37,22 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <!-- With JavaScript off the Impact dropdown is a dead end: its panel is
+       visibility:hidden, so nothing inside it can take focus and no CSS rule
+       can open it from the keyboard. Hide the group and let the <noscript>
+       block in the nav supply plain links instead. `display: contents` makes
+       those links direct flex children of .site-nav so they pick up its gap. -->
+  <noscript>
+    <style>
+      .nav-group {
+        display: none;
+      }
+
+      .site-nav noscript {
+        display: contents;
+      }
+    </style>
+  </noscript>
 </head>
 
 <body>
@@ -53,8 +69,25 @@
   <header class="site-header">
     <nav class="site-nav" id="primary-nav" aria-label="Primary">
       <a href="#news">News</a>
-      <a href="#impact">Impact</a>
-      <a href="across-america.html">Across America</a>
+      <!-- Impact is a disclosure rather than a link, so the nav can hold both the
+           Impact section and the Across America map without a sixth top-level
+           item (which cost ~130px and forced both header breakpoints wider —
+           see the .nav-group notes in style_v6.css). The section itself is the
+           first item inside, so nothing became unreachable. With no JS the panel
+           opens on hover and :focus-within; main_v4.js adds .js to take over and
+           keep aria-expanded honest. -->
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false"
+          aria-controls="nav-impact-menu">Impact<svg class="icon-chevron" viewBox="0 0 16 16" aria-hidden="true"
+            focusable="false">
+            <polyline points="4,6 8,10 12,6" />
+          </svg></button>
+        <div class="nav-menu" id="nav-impact-menu">
+          <a href="#impact">Our Impact</a>
+          <a href="across-america.html">Across America</a>
+        </div>
+      </div>
+      <noscript><a href="#impact">Impact</a><a href="across-america.html">Across America</a></noscript>
       <a href="#missions">Missions</a>
       <a href="#history">Our History</a>
       <a href="#cfa">The Center for Astrophysics</a>

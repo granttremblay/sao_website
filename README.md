@@ -597,29 +597,50 @@ Two traps when judging a new frame:
 or arrowing onto) one lifts it out of the map and opens a card with that state's STARS
 reach, SAO in-state spending and a representative science result. It shares the header,
 footer and `style_v6.css` with `index.html` and adds `assets/css/map_v1.css` +
-`assets/js/map_v1.js`. It is linked from the primary nav on both pages as **Across America**
-(with `aria-current="page"` on its own page).
+`assets/js/map_v1.js`. It is reached from the primary nav through the **Impact** dropdown, as
+the second item behind "Our Impact"; `aria-current="page"` sits on that link and `.is-current`
+on the parent group, so the top-level item stays marked while the map is open.
 
-**That nav link cost two breakpoints.** The row was already full — CLAUDE.md warned there was
-"little left to give" — so adding a sixth section link (~130px with its gap) pushed the nav to
-~1005px and broke both header regimes: below ~1060px the Support CTA ran off the right edge,
-and the logo overflowed the viewport at 1300px and even 1210px. Both bounds were re-measured
-**scrolled** (the lockup is 34px narrower once `.scrolled` shrinks it, and scrolled is the only
-state in which the logo is ever visible) and moved:
+### Why Impact is a dropdown
 
-| | before | now | measured |
-| --- | --- | --- | --- |
-| Hamburger takes over | ≤880px | ≤1099px | 52px nav spare at 1100px; only 20px at 1060px |
-| `.brand` hidden band | 881–1200px | 1100–1379px | 51px nav/logo clearance and a 48px right margin at 1380px; 18px clearance at 1340px |
+It started as a sixth top-level link and that did not fit. The row was already full — the note
+in `style_v6.css` warned there was "little left to give" — and the link cost ~130px with its
+gap, taking the nav to ~1005px. Below ~1060px the Support CTA ran off the right edge, and the
+logo overflowed the viewport at 1300px and even 1210px. Folding it into a dropdown brought the
+row back to ~890px and both breakpoints back to where they were (≤880px hamburger, 881–1200px
+logo-hidden band). At 1201px the logo and nav now clear each other by 34px, with the logo's
+right edge 48px inside the viewport.
 
-`main_v4.js`'s `navBreakpoint` was also moved to 1099px to match. It had been sitting at 760px
-while the hamburger was at 880px — already wrong, and it suppresses the nav transition across
-exactly that boundary, so a mismatch flashes the closed overlay in and back out when you cross
-it mid-resize. **Change the CSS breakpoint and you must change that line too.**
+**Always re-measure scrolled.** The lockup is 34px narrower once `.scrolled` shrinks it, and
+scrolled is the only state the logo is ever visible in — measuring at page top overstates it
+and sends you chasing a wider bound than you need.
 
-The visible cost: the band is now wide enough that a 1280px or 1366px laptop never sees the
-header lockup. If you want it back, the lever is a shorter label somewhere in the row (the
-longest by far is "The Center for Astrophysics"), not a narrower band.
+**A seventh top-level item will not fit** (the row is at ~890px of the ~900px the band allows).
+Hang it off the Impact dropdown, or add a second group.
+
+`main_v4.js`'s `navBreakpoint` must match the hamburger breakpoint. It had been left at 760px
+while the hamburger sat at 880px — already wrong, and since it exists only to suppress the nav
+transition across that boundary, the mismatch flashed the closed overlay in and back out on
+resize. It is 880px now. **Change the CSS breakpoint and you must change that line with it.**
+
+Three things about the dropdown that are easy to undo by accident:
+
+- **It is a `<button>`, not a link that also toggles.** A control that both navigates and
+  expands has no good keyboard story. The section's own destination is the first item inside
+  ("Our Impact"), so nothing became unreachable.
+- **No-JS is handled in the markup, not in CSS.** A `<noscript>` block in the nav supplies two
+  plain links, and a `<noscript><style>` in each page's head hides the group. The tempting CSS
+  answer — open the panel on `:focus-within` — *cannot work*: the closed panel is
+  `visibility: hidden`, so nothing inside it is focusable and focus can never get in to satisfy
+  the selector. Verified: `.focus()` on a panel link is a no-op while it is hidden. Don't
+  re-add a `:focus-within` rule believing it buys keyboard support.
+- **The `:hover` fallback is scoped to `.nav-group:not(.js)` and is worth keeping.**
+  `main_v4.js` adds `.js` and takes over, so that rule only ever applies when scripts are on
+  but `main_v4.js` never ran — a syntax error in that file, which has happened here before. In
+  that state the menu still works for a mouse.
+
+On mobile the dropdown flattens: the toggle is `display: none` and the panel becomes a static
+part of the overlay column, so there is no nested disclosure to tap through.
 
 `main_v4.js` runs on this page too and is deliberately untouched: it already guards every
 section it cannot find, and its `.hero-logo` branch has an `else` that reveals the header
