@@ -739,10 +739,27 @@ already flags them as incomplete.
 A drafted highlight can carry its own `url` and `urlLabel` instead, since it has no citation to
 build from; LA and FL link to Chandra releases. **Only add a URL you have actually opened.**
 
-One limitation worth knowing: the card is `pointer-events: none` until it is *pinned*, so the
-link is not clickable on hover alone. Clicking a state pins the card, and touch always pins, so
-in practice you click the state then the link. Making the card hoverable would mean it swallows
-pointer events over the states it covers, which is worse.
+**The card is interactive as soon as it is open**, not only once pinned, so those links can
+actually be clicked. That needs three things working together, and removing any one of them
+breaks it:
+
+1. `.statcard.is-open` sets `pointer-events: auto`. While it was `none`, a click on a visible
+   link fell straight through to the map and selected whatever state was underneath — the link
+   looked live and did nothing.
+2. Closing is **deferred ~180ms** rather than immediate. The card sits outside the `<svg>`, so
+   moving the pointer from a state onto the card fires `pointerleave` on the map; closing then
+   and there means the card disappears before the pointer ever arrives.
+3. The deferred close checks **where the pointer actually is**, against the card's rect, rather
+   than trusting boundary events. The card is often tall enough to be laid out *under* a
+   stationary cursor, and an element appearing beneath a cursor that has not moved fires no
+   `pointerenter` — while the map below it does fire `pointerleave`. Trusting the events alone
+   produced a flicker loop: card opens, covers the cursor, map reports "left", card closes,
+   cursor is over the map again, card reopens.
+
+The deliberate cost: an open card **blocks hovering the states it covers**, because it now
+absorbs pointer events. Move off the card and the map responds again. Interacting with the card
+also pins it, so a card whose link you just clicked is still there when you come back.
+Pinning remains how a card is made to stay put, and touch still always pins.
 
 **Eight states still have no science highlight at all: ID, MN, MS, ND, RI, SD, TN, VT.**
 Their cards show STARS numbers and a neutral "still being compiled" line rather than claim

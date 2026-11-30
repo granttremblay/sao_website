@@ -333,9 +333,49 @@
       return clone;
     };
 
+    // Closing is deferred so the pointer can travel from a state to the card
+    // without the card vanishing en route. Anything that re-opens or settles
+    // the card cancels the pending close.
+    let closeTimer = null;
+    const cancelClose = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    };
+
+    // Where the pointer actually is, tracked because boundary events are not
+    // enough here. The card is often tall enough to be laid out UNDER a
+    // stationary cursor, and an element appearing beneath a cursor that has
+    // not moved fires no pointerenter — while the map below it does fire
+    // pointerleave. Trusting those events alone gave a flicker loop: card
+    // opens, covers the cursor, map reports "left", card closes, cursor is
+    // over the map again, card reopens.
+    let pointer = { x: -1, y: -1 };
+    document.addEventListener(
+      "pointermove",
+      (event) => {
+        pointer = { x: event.clientX, y: event.clientY };
+      },
+      { passive: true }
+    );
+
+    const pointerOverCard = () => {
+      if (card.hidden) return false;
+      const r = card.getBoundingClientRect();
+      return pointer.x >= r.left && pointer.x <= r.right
+        && pointer.y >= r.top && pointer.y <= r.bottom;
+    };
+
+    const scheduleClose = () => {
+      cancelClose();
+      closeTimer = window.setTimeout(() => {
+        if (!pointerOverCard()) deactivate();
+      }, 180);
+    };
+
     const activate = (abbr, { keyboard = false, pin = false } = {}) => {
       const state = byAbbr.get(abbr);
       if (!state) return;
+      cancelClose();
 
       if (activeAbbr && activeAbbr !== abbr) {
         const previous = byAbbr.get(activeAbbr);
@@ -369,6 +409,7 @@
     };
 
     const deactivate = ({ force = false } = {}) => {
+      cancelClose();
       if (pinned && !force) return;
       if (activeAbbr) {
         const state = byAbbr.get(activeAbbr);
@@ -714,7 +755,26 @@
     });
 
     svg.addEventListener("pointerleave", () => {
-      if (!coarsePointer) deactivate();
+      if (!coarsePointer) scheduleClose();
+    });
+
+    // The card is interactive while open, so hovering it keeps it alive and
+    // leaving it closes it. Without this the card shuts the moment the pointer
+    // crosses from the map onto it, and its links are unreachable by mouse.
+    card.addEventListener("pointerenter", cancelClose);
+    card.addEventListener("pointerleave", () => {
+      if (!coarsePointer) scheduleClose();
+    });
+
+    // Interacting with the card at all is a clear signal to keep it; pin it so
+    // it survives the pointer wandering back over the map.
+    card.addEventListener("pointerdown", () => {
+      if (activeAbbr && !pinned) {
+        pinned = true;
+        pinnedBy = "click";
+        card.classList.add("is-pinned");
+      }
+      cancelClose();
     });
 
     svg.addEventListener("click", (event) => {

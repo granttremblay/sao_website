@@ -245,6 +245,7 @@
   color: var(--white);
   pointer-events: none;
   opacity: 0;
+  /* see .statcard.is-open below for why this flips */
   transform: translateY(10px) scale(.97);
   transition: opacity .18s ease, transform .22s cubic-bezier(.2, .9, .3, 1.15);
 }
@@ -252,6 +253,13 @@
 .statcard.is-open {
   opacity: 1;
   transform: translateY(0) scale(1);
+  /* An open card is interactive even before it is pinned, so the links in it
+     can actually be clicked. It used to be pointer-events:none until pinned,
+     which made a visible link that did nothing: the click fell straight
+     through to the map underneath and selected whatever state was there.
+     map_v1.js pairs this with a short close delay, so moving the pointer off
+     a state and onto the card does not shut it on the way. */
+  pointer-events: auto;
 }
 
 /* Pinned (clicked, or reached by keyboard) rather than merely hovered: the
