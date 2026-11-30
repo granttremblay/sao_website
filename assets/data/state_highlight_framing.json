@@ -1,0 +1,101 @@
+{
+ "_README": [
+  "Verbs for the 'Astronomers in <State> <verb> <result>' line on the map's stat card.",
+  "",
+  "Column D of the sheet gives each result as a bare NOUN PHRASE — 'Cold fronts & merger shocks",
+  "in Abell 2256' — so the card supplies the verb. The default is 'discovered', which is wrong",
+  "often enough to be worth overriding: nobody discovers a source catalog, they compile one, and",
+  "a census is led rather than discovered. Only the exceptions are listed here.",
+  "",
+  "This applies ONLY to results that came from the sheet. The entries in",
+  "state_highlights_draft.json are already written as complete sentences that name their own",
+  "team ('A Kansas team uses Chandra to...'), so the card prints those as they stand. Prefixing",
+  "a verb to one of those would produce nonsense.",
+  "",
+  "Add a state here whenever its sheet wording stops reading well with 'discovered'."
+ ],
+ "default": "discovered",
+ "verbs": {
+  "AL": "mapped",
+  "AR": "found",
+  "AZ": "found",
+  "CA": "measured",
+  "CO": "caught",
+  "DC": "mapped",
+  "DE": "resolved",
+  "IA": "found",
+  "IL": "measured",
+  "IN": "traced",
+  "KY": "measured",
+  "MD": "found",
+  "ME": "identified",
+  "MI": "detected",
+  "MT": "carried out",
+  "NC": "measured",
+  "NH": "measured",
+  "NY": "uncovered",
+  "OH": "mapped",
+  "OK": "found",
+  "PA": "compiled",
+  "SC": "led",
+  "TX": "found",
+  "UT": "led",
+  "VA": "found",
+  "WA": "showed",
+  "WI": "imaged",
+  "WV": "detected",
+  "WY": "measured"
+ },
+ "_keep_case_note": [
+  "First words that must NOT be lower-cased when the result follows the verb. Everything else",
+  "gets its first letter dropped to lower case so the sentence reads properly: 'found direct",
+  "empirical proof of...' rather than 'found Direct empirical proof of...'. Without this list",
+  "'X-ray gas outflows' would become 'x-ray gas outflows'."
+ ],
+ "keep_case": [
+  "X-ray",
+  "X-rays",
+  "AGN",
+  "AGNs",
+  "UV",
+  "LIGO",
+  "Chandra",
+  "NASA",
+  "SAO",
+  "MMT",
+  "VERITAS"
+ ],
+ "_articles_note": [
+  "The sheet's noun phrases mostly have no article, which reads fine as a caption but not as",
+  "the tail of a sentence: 'compiled 7 Ms ... catalog' wants a 'the'. Listed per state because",
+  "whether it is a/an/the depends on the phrase, and guessing it from the text would be wrong",
+  "often enough to notice. States not listed need no article."
+ ],
+ "articles": {
+  "CO": "an",
+  "CT": "the",
+  "DC": "the",
+  "DE": "the",
+  "IL": "the",
+  "MA": "a",
+  "MD": "a",
+  "MT": "a",
+  "NC": "the",
+  "NH": "the",
+  "NY": "the",
+  "OH": "the",
+  "OK": "an",
+  "PA": "the",
+  "SC": "a",
+  "UT": "an",
+  "VA": "a",
+  "WV": "a"
+ },
+ "_lead_names_note": [
+  "What to call the place in 'Astronomers in ___'. Only needed where the formal name does not",
+  "sit well after 'in' — nobody says 'astronomers in District of Columbia'."
+ ],
+ "lead_names": {
+  "DC": "Washington, DC"
+ }
+}

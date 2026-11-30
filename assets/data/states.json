@@ -30,7 +30,12 @@
     "institution": "Univ. of Alabama in Huntsville",
     "facility": "Chandra",
     "text": "Cold fronts & merger shocks in Abell 2256.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Ge%22%20year%3A2020%20volume%3A497%20page%3A%224704%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "mapped",
+    "textAfterVerb": "cold fronts & merger shocks in Abell 2256.",
+    "leadName": null
    }
   },
   "AR": {
@@ -47,7 +52,12 @@
     "institution": "Univ. of Arkansas",
     "facility": "Chandra",
     "text": "Elevated hot gas & X-ray binary emission in low-metallicity galaxies.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Lehmer%22%20year%3A2022%20volume%3A930%20page%3A%22135%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "found",
+    "textAfterVerb": "elevated hot gas & X-ray binary emission in low-metallicity galaxies.",
+    "leadName": null
    }
   },
   "AZ": {
@@ -64,7 +74,12 @@
     "institution": "Univ. of Arizona",
     "facility": "Chandra",
     "text": "Direct empirical proof of dark matter in the Bullet Cluster.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Clowe%22%20year%3A2006%20volume%3A648%20page%3A%22L109%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "found",
+    "textAfterVerb": "direct empirical proof of dark matter in the Bullet Cluster.",
+    "leadName": null
    }
   },
   "CA": {
@@ -81,7 +96,12 @@
     "institution": "Caltech",
     "facility": "Chandra",
     "text": "Gas–dark matter velocity decoupling in galaxy cluster MACS J0018.5+1626.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Silich%22%20year%3A2024",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "measured",
+    "textAfterVerb": "gas–dark matter velocity decoupling in galaxy cluster MACS J0018.5+1626.",
+    "leadName": null
    }
   },
   "CO": {
@@ -98,7 +118,12 @@
     "institution": "Univ. of Colorado Boulder",
     "facility": "Chandra",
     "text": "Episodic AGN-driven outflow in SDSS J1354+1327.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Comerford%22%20year%3A2017%20volume%3A849%20page%3A%22102%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "caught",
+    "textAfterVerb": "an episodic AGN-driven outflow in SDSS J1354+1327.",
+    "leadName": null
    }
   },
   "CT": {
@@ -115,7 +140,12 @@
     "institution": "Yale Univ.",
     "facility": "Chandra",
     "text": "Overmassive black hole galaxy UHZ1 from heavy seed collapse.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Natarajan%22%20year%3A2024%20volume%3A8%20page%3A%22126%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "discovered",
+    "textAfterVerb": "the overmassive black hole galaxy UHZ1 from heavy seed collapse.",
+    "leadName": null
    }
   },
   "DC": {
@@ -132,7 +162,12 @@
     "institution": "George Washington Univ.",
     "facility": "Chandra",
     "text": "Structure of the PSR J1849-0001 pulsar wind nebula.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Gagnon%22%20year%3A2024",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "mapped",
+    "textAfterVerb": "the structure of the PSR J1849-0001 pulsar wind nebula.",
+    "leadName": "Washington, DC"
    }
   },
   "DE": {
@@ -149,7 +184,12 @@
     "institution": "Univ. of Delaware",
     "facility": "Chandra",
     "text": "Multistructured accretion flow of Sagittarius A*.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Balakrishnan%22%20year%3A2024%20volume%3A974%20page%3A%2298%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "resolved",
+    "textAfterVerb": "the multistructured accretion flow of Sagittarius A*.",
+    "leadName": null
    }
   },
   "FL": {
@@ -165,6 +205,8 @@
     "institution": "NASA Kennedy Space Center",
     "text": "Chandra launched aboard Space Shuttle Columbia from Kennedy Space Center in July 1999, the heaviest payload the shuttle ever carried",
     "facility": "Chandra",
+    "url": "https://chandra.harvard.edu/about/",
+    "urlLabel": "About Chandra",
     "source": "draft"
    }
   },
@@ -213,7 +255,12 @@
     "institution": "Univ. of Iowa",
     "facility": "Chandra",
     "text": "Resolved X-ray emission in Lyman-continuum emitter Tol 1247-232.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Kaaret%22%20year%3A2017%20volume%3A471%20page%3A%224234%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "found",
+    "textAfterVerb": "resolved X-ray emission in Lyman-continuum emitter Tol 1247-232.",
+    "leadName": null
    }
   },
   "ID": {
@@ -241,7 +288,12 @@
     "institution": "Univ. of Chicago",
     "facility": "Chandra",
     "text": "Suppressed effective viscosity in Coma Cluster plasma.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Zhuravleva%22%20year%3A2019%20volume%3A3%20page%3A%22832%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "measured",
+    "textAfterVerb": "the suppressed effective viscosity in Coma Cluster plasma.",
+    "leadName": null
    }
   },
   "IN": {
@@ -258,7 +310,12 @@
     "institution": "Purdue Univ.",
     "facility": "Chandra",
     "text": "Blast wave interaction in Cassiopeia A's Green Monster.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Milisavljevic%22%20year%3A2024%20volume%3A965%20page%3A%22L27%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "traced",
+    "textAfterVerb": "blast wave interaction in Cassiopeia A's Green Monster.",
+    "leadName": null
    }
   },
   "KS": {
@@ -290,7 +347,12 @@
     "institution": "Univ. of Kentucky",
     "facility": "Chandra",
     "text": "Chemical abundances in galaxy group outskirts.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Sarkar%22%20year%3A2022%20volume%3A516%20page%3A%223068%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "measured",
+    "textAfterVerb": "chemical abundances in galaxy group outskirts.",
+    "leadName": null
    }
   },
   "LA": {
@@ -306,6 +368,8 @@
     "institution": "LIGO Livingston",
     "text": "LIGO's Livingston detector caught the neutron-star merger GW170817, and Chandra then found its X-ray afterglow",
     "facility": "Chandra",
+    "url": "https://chandra.harvard.edu/photo/2017/gw170817/",
+    "urlLabel": "Read the Chandra release",
     "source": "draft"
    }
   },
@@ -323,7 +387,12 @@
     "institution": "MIT",
     "facility": "Chandra",
     "text": "Massive cooling-flow-induced starburst in the Phoenix Cluster.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22McDonald%22%20year%3A2012%20volume%3A488%20page%3A%22349%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "discovered",
+    "textAfterVerb": "a massive cooling-flow-induced starburst in the Phoenix Cluster.",
+    "leadName": null
    }
   },
   "MD": {
@@ -340,7 +409,12 @@
     "institution": "Univ. of Maryland",
     "facility": "Chandra",
     "text": "400-solar-mass intermediate-mass black hole in M82 X-1.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Pasham%22%20year%3A2014%20volume%3A513%20page%3A%2274%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "found",
+    "textAfterVerb": "a 400-solar-mass intermediate-mass black hole in M82 X-1.",
+    "leadName": null
    }
   },
   "ME": {
@@ -357,7 +431,12 @@
     "institution": "Colby College",
     "facility": "Chandra",
     "text": "Early obscured AGN candidates in CEERS/AEGIS-XD.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Kocevski%22%20year%3A2023%20volume%3A946%20page%3A%22L14%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "identified",
+    "textAfterVerb": "early obscured AGN candidates in CEERS/AEGIS-XD.",
+    "leadName": null
    }
   },
   "MI": {
@@ -374,7 +453,12 @@
     "institution": "Univ. of Michigan",
     "facility": "Chandra",
     "text": "X-ray gas outflows in tidal disruption event ASASSN-14li.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Miller%22%20year%3A2015%20volume%3A526%20page%3A%22542%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "detected",
+    "textAfterVerb": "X-ray gas outflows in tidal disruption event ASASSN-14li.",
+    "leadName": null
    }
   },
   "MN": {
@@ -429,7 +513,12 @@
     "institution": "Montana State Univ.",
     "facility": "Chandra",
     "text": "Multiwavelength scrutiny of X-ray sources in dwarf galaxies.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Reines%22%20year%3A2023%20volume%3A519%20page%3A%225848%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "carried out",
+    "textAfterVerb": "a multiwavelength scrutiny of X-ray sources in dwarf galaxies.",
+    "leadName": null
    }
   },
   "NC": {
@@ -446,7 +535,12 @@
     "institution": "NC State Univ.",
     "facility": "Chandra",
     "text": "Expansion & brightness changes in Kes 75 pulsar wind nebula.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Reynolds%22%20year%3A2018%20volume%3A856%20page%3A%22133%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "measured",
+    "textAfterVerb": "the expansion & brightness changes in Kes 75 pulsar wind nebula.",
+    "leadName": null
    }
   },
   "ND": {
@@ -489,7 +583,12 @@
     "institution": "Dartmouth College",
     "facility": "Chandra",
     "text": "Intrinsic Eddington ratio distribution of AGN in star-forming galaxies.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Jones%22%20year%3A2016%20volume%3A826%20page%3A%2212%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "measured",
+    "textAfterVerb": "the intrinsic Eddington ratio distribution of AGN in star-forming galaxies.",
+    "leadName": null
    }
   },
   "NJ": {
@@ -506,7 +605,12 @@
     "institution": "Rutgers Univ.",
     "facility": "Chandra",
     "text": "Nonthermal X-ray stripes & cosmic-ray acceleration in Tycho's SNR.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Eriksen%22%20year%3A2011%20volume%3A728%20page%3A%22L28%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "discovered",
+    "textAfterVerb": "nonthermal X-ray stripes & cosmic-ray acceleration in Tycho's SNR.",
+    "leadName": null
    }
   },
   "NM": {
@@ -555,7 +659,12 @@
     "institution": "Columbia Univ.",
     "facility": "Chandra",
     "text": "Density cusp of quiescent X-ray binaries near Sagittarius A*.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Hailey%22%20year%3A2018%20volume%3A556%20page%3A%2270%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "uncovered",
+    "textAfterVerb": "the density cusp of quiescent X-ray binaries near Sagittarius A*.",
+    "leadName": null
    }
   },
   "OH": {
@@ -572,7 +681,12 @@
     "institution": "Ohio State Univ.",
     "facility": "Chandra",
     "text": "Galactic wind element abundance gradients in NGC 253.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22S.%20Lopez%22%20year%3A2023%20volume%3A942%20page%3A%22108%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "mapped",
+    "textAfterVerb": "the galactic wind element abundance gradients in NGC 253.",
+    "leadName": null
    }
   },
   "OK": {
@@ -589,7 +703,12 @@
     "institution": "Univ. of Oklahoma",
     "facility": "Chandra",
     "text": "Extragalactic planet population via quasar microlensing in RX J1131-1231.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Dai%22%20year%3A2018%20volume%3A853%20page%3A%22L27%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "found",
+    "textAfterVerb": "an extragalactic planet population via quasar microlensing in RX J1131-1231.",
+    "leadName": null
    }
   },
   "OR": {
@@ -622,7 +741,12 @@
     "institution": "Penn State Univ.",
     "facility": "Chandra",
     "text": "7 Ms Chandra Deep Field-South source catalog.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Luo%22%20year%3A2017%20volume%3A228%20page%3A%222%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "compiled",
+    "textAfterVerb": "the 7 Ms Chandra Deep Field-South source catalog.",
+    "leadName": null
    }
   },
   "RI": {
@@ -650,7 +774,12 @@
     "institution": "Clemson Univ.",
     "facility": "Chandra",
     "text": "Spatially resolved X-ray analysis of pulsar wind nebula 2FHL J1745.1-3035.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Marchesi%22%20year%3A2024%20volume%3A964%20page%3A%22132%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "led",
+    "textAfterVerb": "a spatially resolved X-ray analysis of pulsar wind nebula 2FHL J1745.1-3035.",
+    "leadName": null
    }
   },
   "SD": {
@@ -689,7 +818,12 @@
     "institution": "UT Arlington",
     "facility": "Chandra",
     "text": "Asymmetric iron ejecta and neutron star kick in SNR G292.0+1.8.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Bhalerao%22%20year%3A2019%20volume%3A872%20page%3A%2231%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "found",
+    "textAfterVerb": "asymmetric iron ejecta and neutron star kick in SNR G292.0+1.8.",
+    "leadName": null
    }
   },
   "UT": {
@@ -706,7 +840,12 @@
     "institution": "Univ. of Utah",
     "facility": "Chandra/NuSTAR",
     "text": "X-ray binary population census in the M31 disk.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Moon%22%20year%3A2024",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "led",
+    "textAfterVerb": "an X-ray binary population census in the M31 disk.",
+    "leadName": null
    }
   },
   "VA": {
@@ -723,7 +862,12 @@
     "institution": "George Mason Univ.",
     "facility": "Chandra",
     "text": "Low-mass nuclear black hole in bulgeless spiral NGC 4178.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Secrest%22%20year%3A2012%20volume%3A753%20page%3A%2238%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "found",
+    "textAfterVerb": "a low-mass nuclear black hole in bulgeless spiral NGC 4178.",
+    "leadName": null
    }
   },
   "VT": {
@@ -751,7 +895,12 @@
     "institution": "Washington State Univ.",
     "facility": "Chandra",
     "text": "Enhanced X-ray black hole detection in dense nuclear star clusters.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Baldassare%22%20year%3A2022%20volume%3A929%20page%3A%2284%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "showed",
+    "textAfterVerb": "enhanced X-ray black hole detection in dense nuclear star clusters.",
+    "leadName": null
    }
   },
   "WI": {
@@ -768,7 +917,12 @@
     "institution": "Univ. of Wisconsin-Madison",
     "facility": "Chandra",
     "text": "Giant X-ray dust-scattering light echoes around V404 Cygni.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Heinz%22%20year%3A2016%20volume%3A825%20page%3A%2215%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "imaged",
+    "textAfterVerb": "giant X-ray dust-scattering light echoes around V404 Cygni.",
+    "leadName": null
    }
   },
   "WV": {
@@ -785,7 +939,12 @@
     "institution": "West Virginia Univ.",
     "facility": "Chandra",
     "text": "Diffuse X-ray halo around young magnetar Swift J1818.0-1607.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Blumer%22%20year%3A2020%20volume%3A904%20page%3A%22L21%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "detected",
+    "textAfterVerb": "a diffuse X-ray halo around young magnetar Swift J1818.0-1607.",
+    "leadName": null
    }
   },
   "WY": {
@@ -802,7 +961,12 @@
     "institution": "Univ. of Wyoming",
     "facility": "Chandra",
     "text": "X-ray properties of super-Eddington accreting AGNs.",
-    "source": "sheet"
+    "source": "sheet",
+    "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Maithil%22%20year%3A2024%20volume%3A528%20page%3A%221542%22",
+    "urlLabel": "Find this paper on ADS",
+    "verb": "measured",
+    "textAfterVerb": "X-ray properties of super-Eddington accreting AGNs.",
+    "leadName": null
    }
   }
  }

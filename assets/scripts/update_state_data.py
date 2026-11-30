@@ -32,6 +32,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 SHEET_ID = "19f9mVGWSwOeioqzDk8feY4_Iwuv6PslawKFq3P4e0Ig"
@@ -43,6 +44,7 @@ CSV_URL = (
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GEOMETRY = ROOT / "assets" / "data" / "us_states.json"
 DRAFTS = ROOT / "assets" / "data" / "state_highlights_draft.json"
+FRAMING = ROOT / "assets" / "data" / "state_highlight_framing.json"
 OUT = ROOT / "assets" / "data" / "states.json"
 
 # 50 states + DC. Puerto Rico is in the sheet but not on an Albers USA map.
@@ -100,6 +102,48 @@ def as_number(value):
     return int(number) if number.is_integer() else number
 
 
+def ads_url(citation):
+    """Build an ADS link from a citation string.
+
+    'Clowe et al. (2006, ApJL 648, L109)' becomes a query for that author,
+    year, journal, volume and page. It is a SEARCH rather than a bibcode
+    because the sheet does not carry bibcodes and constructing one by hand is
+    the kind of thing that is wrong 10% of the time and silently links to
+    another paper. With volume and page supplied the search lands on a single
+    result in practice; with only author and year it narrows to a handful.
+
+    Returns None when there is no year, which is the one part that makes a
+    query worth running at all.
+    """
+    if not citation:
+        return None
+    year = re.search(r"\b(1[89]\d{2}|20\d{2})\b", citation)
+    if not year:
+        return None
+
+    # Everything before the first "et al", "&" or "(" is the author list.
+    lead = re.split(r"\s+et\s+al|\s+&\s+|\(", citation)[0]
+    first_author = re.split(r"[,;]", lead)[0].strip()
+    if not first_author:
+        return None
+
+    terms = [f'author:"{first_author}"', f"year:{year.group(1)}"]
+    body = citation[year.end():]
+    journal = re.search(r"([A-Za-z][A-Za-z&]{1,9})\s+(\d+)\s*,\s*(L?\d+)", body)
+    if journal:
+        # Volume and page only — NOT bibstem. The sheet writes journals the way
+        # a reference list does ("Nature", "Nature Astronomy") and ADS wants its
+        # own abbreviations ("Natur", "NatAs"), so passing the sheet's spelling
+        # through returns ZERO results and the link is a dead end. Verified:
+        # author+year+volume+page alone resolves to a single paper for both
+        # Clowe 2006 ApJL 648 L109 and Hailey 2018 Nature 556 70, while adding
+        # bibstem:"Nature" to the latter returns nothing.
+        terms.append(f"volume:{journal.group(2)}")
+        terms.append(f'page:"{journal.group(3)}"')
+
+    return "https://ui.adsabs.harvard.edu/search/q=" + urllib.parse.quote(" ".join(terms))
+
+
 def parse_highlight(value):
     """Split the sheet's one-line result into its display parts.
 
@@ -132,7 +176,39 @@ def parse_highlight(value):
 
     out["text"] = body.rstrip(".") + "." if body else value
     out["source"] = "sheet"
+    url = ads_url(out.get("citation"))
+    if url:
+        out["url"] = url
+        out["urlLabel"] = "Find this paper on ADS"
     return out
+
+
+def load_framing():
+    if not FRAMING.exists():
+        return "discovered", {}, [], {}, {}
+    data = json.loads(FRAMING.read_text())
+    return (data.get("default", "discovered"),
+            data.get("verbs", {}) or {},
+            data.get("keep_case", []) or [],
+            data.get("articles", {}) or {},
+            data.get("lead_names", {}) or {})
+
+
+def after_verb(text, keep_case):
+    """Make a noun phrase read as the tail of a sentence.
+
+    'Direct empirical proof of dark matter...' -> 'direct empirical proof...'
+    so that 'Astronomers in Arizona found ...' is a sentence rather than two
+    fragments jammed together. The first word is left alone when it is an
+    acronym or a name, otherwise 'X-ray gas outflows' would become 'x-ray gas
+    outflows'.
+    """
+    if not text:
+        return text
+    first = text.split()[0].rstrip(",.;:")
+    if first in keep_case or not first[:1].isalpha():
+        return text
+    return text[0].lower() + text[1:]
 
 
 def load_drafts():
@@ -164,6 +240,7 @@ def main():
     # Only states the map can actually draw.
     drawable = {s["abbr"] for s in json.loads(GEOMETRY.read_text())}
     drafts = load_drafts()
+    default_verb, verbs, keep_case, articles, lead_names = load_framing()
 
     states = {}
     skipped = []
@@ -178,6 +255,16 @@ def main():
         highlight = parse_highlight(row.get(headers["highlight"]))
         if highlight is None and abbr in drafts:
             highlight = drafts[abbr]
+        # The verb only belongs on a sheet result. Those are bare noun phrases
+        # the card has to supply a verb for; the drafted ones are already
+        # complete sentences that name their own team, so prefixing a verb to
+        # one would produce nonsense.
+        if highlight and highlight.get("source") == "sheet":
+            highlight["verb"] = verbs.get(abbr, default_verb)
+            tail = after_verb(highlight["text"], keep_case)
+            article = articles.get(abbr)
+            highlight["textAfterVerb"] = f"{article} {tail}" if article else tail
+            highlight["leadName"] = lead_names.get(abbr)
 
         states[abbr] = {
             "abbr": abbr,

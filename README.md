@@ -32,6 +32,8 @@ assets/
   data/state_highlights_draft.json
                             Hand-written fallback science highlights, used only where the
                             sheet says "None Found"
+  data/state_highlight_framing.json
+                            Verbs, articles and casing for the "Astronomers in X ..." line
   data/state_images.json    Which photograph fills each state, plus its credit
   data/state_facilities.json  Banner photo + text for states where SAO is on the ground
   images/                   Web-optimized JPEGs used by the site
@@ -703,6 +705,45 @@ yellow "Pending review" badge on the card, and are mirrored in the sheet's
 `New Facts (Claude)` tab for sign-off. A real entry in column D always wins, so the fix for a
 draft is simply to fill in the sheet.
 
+### How a science highlight is worded, and linked
+
+The card reads **"Astronomers in Arizona found direct empirical proof of dark matter in the
+Bullet Cluster."** The sheet only supplies the noun phrase; everything in front of it is
+assembled from `assets/data/state_highlight_framing.json`:
+
+- **`verbs`** — the default is `discovered`, overridden per state where that is wrong. Nobody
+  *discovers* a source catalog (Pennsylvania *compiled* one) or a census (Utah *led* one).
+- **`articles`** — about twenty phrases need an `a`/`an`/`the` to read as a sentence tail.
+  Listed per state because which one it is depends on the phrase, and guessing from the text
+  gets it wrong often enough to notice.
+- **`keep_case`** — the first letter is lower-cased so the sentence flows, *except* for these.
+  Without the list, "X-ray gas outflows" becomes "x-ray gas outflows".
+- **`lead_names`** — what to call the place after "Astronomers in". Only DC needs it: nobody
+  says "astronomers in District of Columbia".
+
+**This applies only to sheet results.** The entries in `state_highlights_draft.json` are already
+complete sentences that name their own team ("A Kansas team uses Chandra to…"), so they print
+as they stand — prefixing a verb to one would produce nonsense. The split is on
+`highlight.source`.
+
+Each cited result also links to its paper on ADS, built by `update_state_data.py` from the
+citation. **The query deliberately omits the journal.** The sheet writes journals the way a
+reference list does ("Nature", "Nature Astronomy") while ADS wants its own abbreviations
+("Natur", "NatAs"), so passing the sheet's spelling through returns *zero* results and the link
+is a dead end — verified, `bibstem:"Nature"` on Hailey et al. 2018 finds nothing. Author, year,
+volume and page alone resolve to a single paper; both Clowe 2006 and Hailey 2018 were checked
+by hand and return exactly one result. Three citations (CA, DC, UT) have no volume or page in
+the sheet, so those links narrow to author and year only — the sheet's own New Facts tab
+already flags them as incomplete.
+
+A drafted highlight can carry its own `url` and `urlLabel` instead, since it has no citation to
+build from; LA and FL link to Chandra releases. **Only add a URL you have actually opened.**
+
+One limitation worth knowing: the card is `pointer-events: none` until it is *pinned*, so the
+link is not clickable on hover alone. Clicking a state pins the card, and touch always pins, so
+in practice you click the state then the link. Making the card hoverable would mean it swallows
+pointer events over the states it covers, which is worse.
+
 **Eight states still have no science highlight at all: ID, MN, MS, ND, RI, SD, TN, VT.**
 Their cards show STARS numbers and a neutral "still being compiled" line rather than claim
 something unverified. Add a cited result to column D for any of them and it appears on the
@@ -939,6 +980,17 @@ astronomers made — Colorado gets SDSS J1354+1327 (credited to Comerford at CU 
 Oklahoma the lensed quasar Q2237+0305 (Dai, OU), New York the black-hole swarm around
 Sgr A* (Hailey, Columbia). Arizona gets the MMT at Whipple and Florida the Chandra launch.
 Keep that correspondence when you swap one out; it is most of why the map is worth looking at.
+
+### The title gradient
+
+`across-america.html` overrides `.grad-text` to red, white and blue, scoped to `.map-h1` so
+"Discover Wonder" and every other use keeps the Smithsonian Science blues. Only
+`background-image` is overridden — the 200% size, the clip-to-text and the `cfa-flow` animation
+all still come from `style_v6.css`, including its `prefers-reduced-motion` rule.
+
+It has **five stops with the first and last identical**, because the animation slides the
+background from 0% to 200% across a 200%-wide gradient: the tile's edges must be the same colour
+or the loop visibly jumps. That is the same reason the base rule is tiled A-B-A.
 
 ### Interaction notes (things that will bite you)
 

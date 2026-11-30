@@ -13,7 +13,9 @@
   "'note' is provenance for review only - the script strips it before it ships.",
   "Fields that do ship: text (required), institution, citation, facility.",
   "States still absent from this file have no defensible result yet, and their",
-  "card falls back to the STARS numbers rather than claim something soft."
+  "card falls back to the STARS numbers rather than claim something soft.",
+  "",
+  "A draft may carry its own 'url' and 'urlLabel' — a press release, usually — since it has no citation for the card to build an ADS link from. Only add one you have actually opened."
  ],
  "AK": {
   "text": "An Alaskan astronomer wrote a popular book inspired by Chandra's images of the X-ray universe.",
@@ -24,7 +26,9 @@
   "institution": "NASA Kennedy Space Center",
   "text": "Chandra launched aboard Space Shuttle Columbia from Kennedy Space Center in July 1999, the heaviest payload the shuttle ever carried",
   "facility": "Chandra",
-  "note": "New Facts (Claude) tab, 2026-11-28; chandra.harvard.edu/about. Launch mission is STS-93."
+  "note": "New Facts (Claude) tab, 2026-11-28; chandra.harvard.edu/about. Launch mission is STS-93.",
+  "url": "https://chandra.harvard.edu/about/",
+  "urlLabel": "About Chandra"
  },
  "GA": {
   "institution": "Georgia Tech",
@@ -46,7 +50,9 @@
   "institution": "LIGO Livingston",
   "text": "LIGO's Livingston detector caught the neutron-star merger GW170817, and Chandra then found its X-ray afterglow",
   "facility": "Chandra",
-  "note": "New Facts (Claude) tab, 2026-11-28; chandra.harvard.edu/photo/2017/gw170817."
+  "note": "New Facts (Claude) tab, 2026-11-28; chandra.harvard.edu/photo/2017/gw170817.",
+  "url": "https://chandra.harvard.edu/photo/2017/gw170817/",
+  "urlLabel": "Read the Chandra release"
  },
  "MO": {
   "institution": "Univ. of Missouri-Kansas City",

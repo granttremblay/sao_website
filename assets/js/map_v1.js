@@ -505,7 +505,19 @@
 
       const highlight = s?.highlight;
       if (highlight) {
-        science.append(el("p", "statscience-text", highlight.text));
+        // Sheet results are bare noun phrases, so the card puts the state's
+        // own astronomers in front of them: "Astronomers in Arizona found
+        // direct empirical proof of dark matter...". Drafted results are
+        // already complete sentences naming their own team, and print as-is.
+        const line = el("p", "statscience-text");
+        if (highlight.verb && highlight.textAfterVerb) {
+          const place = highlight.leadName || name;
+          line.append(el("span", "statscience-lead", `Astronomers in ${place} ${highlight.verb} `));
+          line.append(document.createTextNode(highlight.textAfterVerb));
+        } else {
+          line.textContent = highlight.text;
+        }
+        science.append(line);
         const bits = [];
         if (highlight.institution) bits.push(highlight.institution);
         if (highlight.facility) bits.push(highlight.facility);
@@ -520,6 +532,18 @@
             document.createTextNode(bits.slice(highlight.institution ? 1 : 0).join(" · "))
           );
           science.append(meta);
+        }
+        if (highlight.url) {
+          const link = el("a", "statscience-link", highlight.urlLabel || "Read the paper");
+          link.href = highlight.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          const arrow = el("span", null, " \u2197");
+          arrow.setAttribute("aria-hidden", "true");
+          link.append(arrow, el("span", "visually-hidden", " (opens in a new tab)"));
+          const wrap = el("p", "statscience-meta");
+          wrap.append(link);
+          science.append(wrap);
         }
         if (highlight.source === "draft") {
           science.append(el("span", "statscience-flag", "Pending review"));

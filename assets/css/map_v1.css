@@ -38,6 +38,30 @@
   line-height: 1.12;
 }
 
+/* Red, white and blue for the national title — scoped to .map-h1 so the
+   shared .grad-text keeps its Smithsonian Science blues on "Discover Wonder"
+   and everywhere else. Only background-image is overridden; the size, the
+   clip-to-text and the cfa-flow animation all still come from style_v6.css,
+   including its prefers-reduced-motion rule that stops the animation.
+
+   Five stops, first and last identical, because the animation slides the
+   background from 0% to 200% across a 200%-wide gradient: the tile's left and
+   right edges have to be the same colour or the loop visibly jumps. That is
+   the same reason the base rule is tiled A-B-A.
+
+   Explicit hexes rather than the brand variables: --si-cyan is dark enough on
+   this navy to muddy the blue, and these three are chosen for legibility on
+   it. All three clear 3:1 against --si-blue-deepest, which is the bar for
+   large text. */
+.map-h1 .grad-text {
+  background-image: linear-gradient(90deg,
+      #ff5964 0%,
+      #ffffff 25%,
+      #3d9bff 50%,
+      #ffffff 75%,
+      #ff5964 100%);
+}
+
 .map-section .section-sub {
   color: rgba(255, 255, 255, .78);
 }
@@ -404,7 +428,7 @@
 /* The STARS lockup is a white wordmark; it sits on the card's navy, so it
    needs no scrim. 30px matches the accordion's .impact-logo scale. */
 .statblock-logo {
-  height: 20px;
+  height: 26px;
   width: auto;
   flex: none;
 }
@@ -473,6 +497,25 @@
   font-size: .845rem;
   line-height: 1.45;
   color: rgba(255, 255, 255, .9);
+}
+
+/* "Astronomers in Arizona found ..." — the lead-in that puts the state's own
+   people in front of the result. Only shown for sheet-derived results, which
+   are bare noun phrases; the drafted ones are already full sentences. */
+.statscience-lead {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.statscience-link {
+  color: var(--si-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 156, 222, .4);
+}
+
+.statscience-link:hover {
+  color: var(--white);
+  border-bottom-color: currentColor;
 }
 
 .statscience-meta {
