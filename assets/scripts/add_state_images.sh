@@ -1,0 +1,221 @@
+#!/usr/bin/env bash
+#
+# Add or refresh the photographs that fill the states on across-america.html.
+#
+#   1. Drop masters into assets/images/states/originals/ named by postal
+#      abbreviation: AZ.jpg, TX.png, NY.jpeg ... (that folder is gitignored,
+#      so the full-size originals never enter the repo).
+#   2. Run this script.
+#
+#   ./assets/scripts/add_state_images.sh            # process every new master
+#   ./assets/scripts/add_state_images.sh AZ TX      # just these two
+#   ./assets/scripts/add_state_images.sh --force AZ # re-process one that exists
+#   ZOOM_OVERRIDES="FL=0.45 AZ=1.0" ./assets/scripts/add_state_images.sh --force FL AZ
+#
+# For each master it crops to that state's own aspect ratio on the Albers USA
+# projection (read from assets/data/us_states.json), scales it to the size the
+# state actually renders at, writes assets/images/states/<abbr>.jpg, and merges
+# an entry into assets/data/state_images.json.
+#
+# THE MERGE IS KEY-BY-KEY AND NON-DESTRUCTIVE. An existing entry keeps its
+# `credit` and `alt` exactly as written; only `file` and the generated size
+# fields are touched. Credits are hand-checked against each image's source
+# page and are the one thing here that cannot be regenerated, which is why
+# this script writes JSON rather than rewriting a manifest inside the
+# JavaScript the way add_hero_images.sh does. Keep it that way.
+#
+# A new state gets an empty credit and a TODO alt, and the script prints them
+# at the end so they are not silently shipped blank.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+SRC_DIR="$ROOT/assets/images/states/originals"
+OUT_DIR="$ROOT/assets/images/states"
+GEOMETRY="$ROOT/assets/data/us_states.json"
+MANIFEST="$ROOT/assets/data/state_images.json"
+
+# Pixels per projection unit. The map is ~1280 CSS px wide for a 960-unit
+# viewBox (1.33 px/unit), so 2.2 leaves headroom for denser displays without
+# shipping a full 2x of every state. Raise it and the page gets heavier fast:
+# the budget is the whole set under ~1.6MB.
+DENSITY=2.2
+MIN_W=96      # below this even Rhode Island looks like a smudge
+MAX_W=560     # above this Texas and California dominate the page weight
+QUALITY=72
+
+# Fraction of the master kept before the cover-crop. Most Chandra frames are a
+# bright object in a wide field of black sky; scaling the whole frame into a
+# state silhouette fills it mostly with that black and the state reads as a
+# hole in the map. Cropping into the centre first lands the subject in the
+# state. 1.0 disables it. Per-state overrides live in ZOOM_OVERRIDES below,
+# for frames whose subject is not centred or needs more context.
+ZOOM=0.68
+
+# Where in the master the zoom crop is taken from. sips centre-crops by
+# default, which is wrong whenever the subject is off to one side -- the
+# Chandra launch photograph has the shuttle hard left and 60% black sky to
+# the right, so a centred crop of it is a black rectangle. Values are
+# left|right|top|bottom|center, set per state in FOCUS_OVERRIDES, e.g.
+#   FOCUS_OVERRIDES="FL=left" ZOOM_OVERRIDES="FL=0.4" ./add_state_images.sh --force FL
+# This is the same idea as the `focus` key on HERO_MANIFEST entries.
+
+FORCE=0
+ARGS=()
+for arg in "$@"; do
+  if [[ "$arg" == "--force" ]]; then FORCE=1; else ARGS+=("$arg"); fi
+done
+
+if [[ ! -d "$SRC_DIR" ]]; then
+  echo "No $SRC_DIR — create it and drop masters in named AZ.jpg, TX.png, ..." >&2
+  exit 1
+fi
+if [[ ! -f "$GEOMETRY" ]]; then
+  echo "Missing $GEOMETRY. Generate it first (assets/scripts/generate_us_geometry.mjs)." >&2
+  exit 1
+fi
+
+mkdir -p "$OUT_DIR"
+command -v sips >/dev/null || { echo "sips not found (this script is macOS-only)." >&2; exit 1; }
+
+# Which abbreviations to process.
+if [[ ${#ARGS[@]} -gt 0 ]]; then
+  TARGETS=("${ARGS[@]}")
+else
+  TARGETS=()
+  for f in "$SRC_DIR"/*; do
+    [[ -e "$f" ]] || continue
+    base="$(basename "$f")"
+    TARGETS+=("${base%%.*}")
+  done
+fi
+
+[[ ${#TARGETS[@]} -gt 0 ]] || { echo "No masters found in $SRC_DIR"; exit 0; }
+
+PROCESSED=()
+for abbr in "${TARGETS[@]}"; do
+  abbr="$(echo "$abbr" | tr '[:lower:]' '[:upper:]')"
+  master=""
+  for ext in jpg jpeg JPG JPEG png PNG tif tiff heic; do
+    if [[ -f "$SRC_DIR/$abbr.$ext" ]]; then master="$SRC_DIR/$abbr.$ext"; break; fi
+  done
+  if [[ -z "$master" ]]; then
+    echo "  skip $abbr — no master in $SRC_DIR" >&2
+    continue
+  fi
+
+  out="$OUT_DIR/$(echo "$abbr" | tr '[:upper:]' '[:lower:]').jpg"
+  if [[ -f "$out" && $FORCE -eq 0 ]]; then
+    echo "  skip $abbr — $out exists (use --force to replace)"
+    continue
+  fi
+
+  # Target box: the state's own bounding box on the projection, scaled.
+  read -r TW TH < <(python3 - "$GEOMETRY" "$abbr" "$DENSITY" "$MIN_W" "$MAX_W" <<'PY'
+import json, sys
+geometry, abbr, density, min_w, max_w = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
+states = {s["abbr"]: s for s in json.load(open(geometry))}
+if abbr not in states:
+    sys.exit(f"{abbr} is not a state the map draws")
+_, _, bw, bh = states[abbr]["bbox"]
+w = max(min_w, min(max_w, round(bw * density)))
+h = max(1, round(w * bh / bw))
+print(w, h)
+PY
+)
+
+  tmp="$(mktemp -t state_img).jpg"
+  cp "$master" "$tmp"
+
+  # Per-state zoom override: "AZ=1.0 FL=0.5" in ZOOM_OVERRIDES.
+  zoom="$ZOOM"
+  for pair in ${ZOOM_OVERRIDES:-}; do
+    if [[ "${pair%%=*}" == "$abbr" ]]; then zoom="${pair##*=}"; fi
+  done
+
+  focus="center"
+  for pair in ${FOCUS_OVERRIDES:-}; do
+    if [[ "${pair%%=*}" == "$abbr" ]]; then focus="${pair##*=}"; fi
+  done
+
+  # Crop into the subject before the cover-resize.
+  if [[ "$zoom" != "1.0" && "$zoom" != "1" ]]; then
+    read -r ZW ZH < <(sips -g pixelWidth -g pixelHeight "$tmp" | awk '/pixelWidth/{w=$2} /pixelHeight/{h=$2} END{print w, h}')
+    read -r CW CH OX OY < <(python3 -c "
+import sys
+w, h, z, focus = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
+cw, ch = max(8, int(w*z)), max(8, int(h*z))
+ox, oy = (w - cw)//2, (h - ch)//2          # sips' own default
+if focus == 'left':   ox = 0
+elif focus == 'right':  ox = w - cw
+elif focus == 'top':    oy = 0
+elif focus == 'bottom': oy = h - ch
+print(cw, ch, ox, oy)
+" "$ZW" "$ZH" "$zoom" "$focus")
+    # --cropOffset takes Y then X, and only applies alongside -c.
+    sips -c "$CH" "$CW" --cropOffset "$OY" "$OX" "$tmp" >/dev/null
+  fi
+
+  # Scale so the image COVERS the target box, then centre-crop to it. sips -z
+  # takes an exact height/width, so the proportional sizes are computed first
+  # rather than letting sips squash the frame.
+  read -r SW SH < <(sips -g pixelWidth -g pixelHeight "$tmp" | awk '/pixelWidth/{w=$2} /pixelHeight/{h=$2} END{print w, h}')
+  read -r RW RH < <(python3 -c "
+import math,sys
+sw,sh,tw,th = map(float, sys.argv[1:5])
+s = max(tw/sw, th/sh)
+print(max(int(math.ceil(sw*s)), int(tw)), max(int(math.ceil(sh*s)), int(th)))
+" "$SW" "$SH" "$TW" "$TH")
+
+  sips -z "$RH" "$RW" "$tmp" >/dev/null
+  sips -c "$TH" "$TW" "$tmp" >/dev/null
+  sips -s format jpeg -s formatOptions "$QUALITY" "$tmp" --out "$out" >/dev/null
+  rm -f "$tmp"
+
+  bytes=$(wc -c < "$out" | tr -d ' ')
+  echo "  $abbr -> ${out#$ROOT/}  ${TW}x${TH}  $((bytes / 1024))KB"
+  PROCESSED+=("$abbr")
+done
+
+[[ ${#PROCESSED[@]} -gt 0 ]] || { echo "Nothing processed."; exit 0; }
+
+# Merge into the manifest, preserving every hand-written field.
+python3 - "$MANIFEST" "$OUT_DIR" "${PROCESSED[@]}" <<'PY'
+import json, os, pathlib, sys
+
+manifest_path = pathlib.Path(sys.argv[1])
+out_dir = pathlib.Path(sys.argv[2])
+processed = sys.argv[3:]
+
+manifest = {}
+if manifest_path.exists():
+    try:
+        manifest = json.loads(manifest_path.read_text())
+    except json.JSONDecodeError as exc:
+        # Never overwrite a manifest we cannot fully read: the credits in it
+        # are the only copy. Same refusal as add_hero_images.sh.
+        sys.exit(f"ERROR: {manifest_path} is not valid JSON ({exc}). Nothing written.")
+
+blank = []
+for abbr in processed:
+    entry = manifest.get(abbr, {})
+    entry["file"] = f"{abbr.lower()}.jpg"
+    entry.setdefault("credit", "")
+    entry.setdefault("alt", "")
+    manifest[abbr] = entry
+    if not entry["credit"]:
+        blank.append(abbr)
+
+ordered = {k: manifest[k] for k in sorted(manifest)}
+manifest_path.write_text(json.dumps(ordered, indent=1, ensure_ascii=False) + "\n")
+print(f"\nmerged {len(processed)} entr{'y' if len(processed) == 1 else 'ies'} into {manifest_path.name}")
+
+total = sum(f.stat().st_size for f in out_dir.glob("*.jpg"))
+print(f"states/ now holds {len(list(out_dir.glob('*.jpg')))} images, {total/1024/1024:.2f}MB total")
+if total > 1.6 * 1024 * 1024:
+    print("WARNING: over the ~1.6MB budget for the whole set — lower DENSITY or QUALITY.")
+if blank:
+    print("\nCREDIT NEEDED (shipping blank otherwise):")
+    for abbr in blank:
+        print(f"  {abbr}: set \"credit\" and \"alt\" in {manifest_path.name}")
+PY

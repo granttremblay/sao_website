@@ -1,0 +1,810 @@
+{
+ "source": "https://docs.google.com/spreadsheets/d/19f9mVGWSwOeioqzDk8feY4_Iwuv6PslawKFq3P4e0Ig/edit",
+ "states": {
+  "AK": {
+   "abbr": "AK",
+   "name": "Alaska",
+   "proposals": 0,
+   "starsCost": 4140000,
+   "spend10yr": null,
+   "ruralSchools": 276,
+   "ruralStudents": 40006,
+   "partnerships": null,
+   "highlight": {
+    "text": "An Alaskan astronomer wrote a popular book inspired by Chandra's images of the X-ray universe.",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "AL": {
+   "abbr": "AL",
+   "name": "Alabama",
+   "proposals": 362,
+   "starsCost": 9705000,
+   "spend10yr": 67691465,
+   "ruralSchools": 647,
+   "ruralStudents": 311879,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Ge, Sun et al. (2020, MNRAS 497, 4704)",
+    "institution": "Univ. of Alabama in Huntsville",
+    "facility": "Chandra",
+    "text": "Cold fronts & merger shocks in Abell 2256.",
+    "source": "sheet"
+   }
+  },
+  "AR": {
+   "abbr": "AR",
+   "name": "Arkansas",
+   "proposals": 14,
+   "starsCost": 7710000,
+   "spend10yr": 1062757,
+   "ruralSchools": 514,
+   "ruralStudents": 184610,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Lehmer et al. (2022, ApJ 930, 135)",
+    "institution": "Univ. of Arkansas",
+    "facility": "Chandra",
+    "text": "Elevated hot gas & X-ray binary emission in low-metallicity galaxies.",
+    "source": "sheet"
+   }
+  },
+  "AZ": {
+   "abbr": "AZ",
+   "name": "Arizona",
+   "proposals": 177,
+   "starsCost": 5430000,
+   "spend10yr": 16275318,
+   "ruralSchools": 362,
+   "ruralStudents": 144995,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Clowe et al. (2006, ApJL 648, L109)",
+    "institution": "Univ. of Arizona",
+    "facility": "Chandra",
+    "text": "Direct empirical proof of dark matter in the Bullet Cluster.",
+    "source": "sheet"
+   }
+  },
+  "CA": {
+   "abbr": "CA",
+   "name": "California",
+   "proposals": 1596,
+   "starsCost": 16650000,
+   "spend10yr": 36233674,
+   "ruralSchools": 1110,
+   "ruralStudents": 428704,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Silich et al. (2024, ApJ)",
+    "institution": "Caltech",
+    "facility": "Chandra",
+    "text": "Gas–dark matter velocity decoupling in galaxy cluster MACS J0018.5+1626.",
+    "source": "sheet"
+   }
+  },
+  "CO": {
+   "abbr": "CO",
+   "name": "Colorado",
+   "proposals": 379,
+   "starsCost": 6270000,
+   "spend10yr": 12100399,
+   "ruralSchools": 418,
+   "ruralStudents": 114730,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Comerford et al. (2017, ApJ 849, 102)",
+    "institution": "Univ. of Colorado Boulder",
+    "facility": "Chandra",
+    "text": "Episodic AGN-driven outflow in SDSS J1354+1327.",
+    "source": "sheet"
+   }
+  },
+  "CT": {
+   "abbr": "CT",
+   "name": "Connecticut",
+   "proposals": 102,
+   "starsCost": 2325000,
+   "spend10yr": 3240502,
+   "ruralSchools": 155,
+   "ruralStudents": 58394,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Natarajan et al. (2024, Nature Astronomy 8, 126)",
+    "institution": "Yale Univ.",
+    "facility": "Chandra",
+    "text": "Overmassive black hole galaxy UHZ1 from heavy seed collapse.",
+    "source": "sheet"
+   }
+  },
+  "DC": {
+   "abbr": "DC",
+   "name": "District of Columbia",
+   "proposals": 249,
+   "starsCost": null,
+   "spend10yr": 3485209,
+   "ruralSchools": null,
+   "ruralStudents": null,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Gagnon et al. (2024, ApJ)",
+    "institution": "George Washington Univ.",
+    "facility": "Chandra",
+    "text": "Structure of the PSR J1849-0001 pulsar wind nebula.",
+    "source": "sheet"
+   }
+  },
+  "DE": {
+   "abbr": "DE",
+   "name": "Delaware",
+   "proposals": 32,
+   "starsCost": 615000,
+   "spend10yr": 565185,
+   "ruralSchools": 41,
+   "ruralStudents": 26037,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Balakrishnan et al. (2024, ApJ 974, 98)",
+    "institution": "Univ. of Delaware",
+    "facility": "Chandra",
+    "text": "Multistructured accretion flow of Sagittarius A*.",
+    "source": "sheet"
+   }
+  },
+  "FL": {
+   "abbr": "FL",
+   "name": "Florida",
+   "proposals": 123,
+   "starsCost": 6360000,
+   "spend10yr": 1277756,
+   "ruralSchools": 424,
+   "ruralStudents": 306271,
+   "partnerships": null,
+   "highlight": {
+    "institution": "NASA Kennedy Space Center",
+    "text": "Chandra launched aboard Space Shuttle Columbia from Kennedy Space Center in July 1999, the heaviest payload the shuttle ever carried",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "GA": {
+   "abbr": "GA",
+   "name": "Georgia",
+   "proposals": 37,
+   "starsCost": 11370000,
+   "spend10yr": 496123,
+   "ruralSchools": 758,
+   "ruralStudents": 489677,
+   "partnerships": null,
+   "highlight": {
+    "institution": "Georgia Tech",
+    "text": "A Georgia Tech group is a globally recognized leader in understanding black holes and neutron stars with Chandra, and in developing its next-generation successor, Lynx",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "HI": {
+   "abbr": "HI",
+   "name": "Hawaii",
+   "proposals": 127,
+   "starsCost": 1155000,
+   "spend10yr": 5304054,
+   "ruralSchools": 77,
+   "ruralStudents": 31770,
+   "partnerships": null,
+   "highlight": {
+    "institution": "Submillimeter Array, Maunakea",
+    "text": "SAO operates the Submillimeter Array on Maunakea, a founding station of the Event Horizon Telescope that produced humanity's first image of a black hole",
+    "facility": "SMA",
+    "source": "draft"
+   }
+  },
+  "IA": {
+   "abbr": "IA",
+   "name": "Iowa",
+   "proposals": 79,
+   "starsCost": 10080000,
+   "spend10yr": 1480407,
+   "ruralSchools": 672,
+   "ruralStudents": 180644,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Kaaret et al. (2017, MNRAS 471, 4234)",
+    "institution": "Univ. of Iowa",
+    "facility": "Chandra",
+    "text": "Resolved X-ray emission in Lyman-continuum emitter Tol 1247-232.",
+    "source": "sheet"
+   }
+  },
+  "ID": {
+   "abbr": "ID",
+   "name": "Idaho",
+   "proposals": 1,
+   "starsCost": 4605000,
+   "spend10yr": null,
+   "ruralSchools": 307,
+   "ruralStudents": 95494,
+   "partnerships": null,
+   "highlight": null
+  },
+  "IL": {
+   "abbr": "IL",
+   "name": "Illinois",
+   "proposals": 378,
+   "starsCost": 13545000,
+   "spend10yr": 4772652,
+   "ruralSchools": 903,
+   "ruralStudents": 230096,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Zhuravleva et al. (2019, Nature Astronomy 3, 832)",
+    "institution": "Univ. of Chicago",
+    "facility": "Chandra",
+    "text": "Suppressed effective viscosity in Coma Cluster plasma.",
+    "source": "sheet"
+   }
+  },
+  "IN": {
+   "abbr": "IN",
+   "name": "Indiana",
+   "proposals": 72,
+   "starsCost": 10395000,
+   "spend10yr": 390974,
+   "ruralSchools": 693,
+   "ruralStudents": 303136,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Milisavljevic et al. (2024, ApJL 965, L27)",
+    "institution": "Purdue Univ.",
+    "facility": "Chandra",
+    "text": "Blast wave interaction in Cassiopeia A's Green Monster.",
+    "source": "sheet"
+   }
+  },
+  "KS": {
+   "abbr": "KS",
+   "name": "Kansas",
+   "proposals": 1,
+   "starsCost": 9585000,
+   "spend10yr": 349858,
+   "ruralSchools": 639,
+   "ruralStudents": 145583,
+   "partnerships": null,
+   "highlight": {
+    "text": "A Kansas team uses Chandra to study aurorae on Jupiter, and to assess how stars affect the habitability of their planets",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "KY": {
+   "abbr": "KY",
+   "name": "Kentucky",
+   "proposals": 67,
+   "starsCost": 7980000,
+   "spend10yr": null,
+   "ruralSchools": 532,
+   "ruralStudents": 235149,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Sarkar, Su et al. (2022, MNRAS 516, 3068)",
+    "institution": "Univ. of Kentucky",
+    "facility": "Chandra",
+    "text": "Chemical abundances in galaxy group outskirts.",
+    "source": "sheet"
+   }
+  },
+  "LA": {
+   "abbr": "LA",
+   "name": "Louisiana",
+   "proposals": 12,
+   "starsCost": 6870000,
+   "spend10yr": 156847,
+   "ruralSchools": 458,
+   "ruralStudents": 198755,
+   "partnerships": null,
+   "highlight": {
+    "institution": "LIGO Livingston",
+    "text": "LIGO's Livingston detector caught the neutron-star merger GW170817, and Chandra then found its X-ray afterglow",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "MA": {
+   "abbr": "MA",
+   "name": "Massachusetts",
+   "proposals": 3342,
+   "starsCost": 2925000,
+   "spend10yr": 57268158,
+   "ruralSchools": 195,
+   "ruralStudents": 74994,
+   "partnerships": null,
+   "highlight": {
+    "citation": "McDonald et al. (2012, Nature 488, 349)",
+    "institution": "MIT",
+    "facility": "Chandra",
+    "text": "Massive cooling-flow-induced starburst in the Phoenix Cluster.",
+    "source": "sheet"
+   }
+  },
+  "MD": {
+   "abbr": "MD",
+   "name": "Maryland",
+   "proposals": 1274,
+   "starsCost": 3375000,
+   "spend10yr": 5479380,
+   "ruralSchools": 225,
+   "ruralStudents": 126316,
+   "partnerships": "University of Maryland, Active MOU on SMA",
+   "highlight": {
+    "citation": "Pasham, Mushotzky et al. (2014, Nature 513, 74)",
+    "institution": "Univ. of Maryland",
+    "facility": "Chandra",
+    "text": "400-solar-mass intermediate-mass black hole in M82 X-1.",
+    "source": "sheet"
+   }
+  },
+  "ME": {
+   "abbr": "ME",
+   "name": "Maine",
+   "proposals": 6,
+   "starsCost": 5640000,
+   "spend10yr": 2325878,
+   "ruralSchools": 376,
+   "ruralStudents": 90822,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Kocevski et al. (2023, ApJL 946, L14)",
+    "institution": "Colby College",
+    "facility": "Chandra",
+    "text": "Early obscured AGN candidates in CEERS/AEGIS-XD.",
+    "source": "sheet"
+   }
+  },
+  "MI": {
+   "abbr": "MI",
+   "name": "Michigan",
+   "proposals": 604,
+   "starsCost": 12660000,
+   "spend10yr": 5426549,
+   "ruralSchools": 844,
+   "ruralStudents": 292454,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Miller et al. (2015, Nature 526, 542)",
+    "institution": "Univ. of Michigan",
+    "facility": "Chandra",
+    "text": "X-ray gas outflows in tidal disruption event ASASSN-14li.",
+    "source": "sheet"
+   }
+  },
+  "MN": {
+   "abbr": "MN",
+   "name": "Minnesota",
+   "proposals": 44,
+   "starsCost": 9915000,
+   "spend10yr": 587244,
+   "ruralSchools": 661,
+   "ruralStudents": 214833,
+   "partnerships": null,
+   "highlight": null
+  },
+  "MO": {
+   "abbr": "MO",
+   "name": "Missouri",
+   "proposals": 34,
+   "starsCost": 14865000,
+   "spend10yr": 728717,
+   "ruralSchools": 991,
+   "ruralStudents": 242087,
+   "partnerships": null,
+   "highlight": {
+    "institution": "Univ. of Missouri-Kansas City",
+    "text": "A UMKC group continues to lead major advances in our understanding of how galaxies form and evolve using Chandra data",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "MS": {
+   "abbr": "MS",
+   "name": "Mississippi",
+   "proposals": 0,
+   "starsCost": 7725000,
+   "spend10yr": null,
+   "ruralSchools": 515,
+   "ruralStudents": 239380,
+   "partnerships": null,
+   "highlight": null
+  },
+  "MT": {
+   "abbr": "MT",
+   "name": "Montana",
+   "proposals": 12,
+   "starsCost": 9465000,
+   "spend10yr": 2392848,
+   "ruralSchools": 631,
+   "ruralStudents": 59436,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Reines et al. (2023, MNRAS 519, 5848)",
+    "institution": "Montana State Univ.",
+    "facility": "Chandra",
+    "text": "Multiwavelength scrutiny of X-ray sources in dwarf galaxies.",
+    "source": "sheet"
+   }
+  },
+  "NC": {
+   "abbr": "NC",
+   "name": "North Carolina",
+   "proposals": 79,
+   "starsCost": 16020000,
+   "spend10yr": 1423875,
+   "ruralSchools": 1068,
+   "ruralStudents": 550519,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Reynolds, Borkowski & Gwynne (2018, ApJ 856, 133)",
+    "institution": "NC State Univ.",
+    "facility": "Chandra",
+    "text": "Expansion & brightness changes in Kes 75 pulsar wind nebula.",
+    "source": "sheet"
+   }
+  },
+  "ND": {
+   "abbr": "ND",
+   "name": "North Dakota",
+   "proposals": 2,
+   "starsCost": 4950000,
+   "spend10yr": null,
+   "ruralSchools": 330,
+   "ruralStudents": 47897,
+   "partnerships": null,
+   "highlight": null
+  },
+  "NE": {
+   "abbr": "NE",
+   "name": "Nebraska",
+   "proposals": 0,
+   "starsCost": 7770000,
+   "spend10yr": null,
+   "ruralSchools": 518,
+   "ruralStudents": 93610,
+   "partnerships": null,
+   "highlight": {
+    "text": "A Nebraska team used Chandra to study the chemical composition of a powerful gaseous outflow driven by a supermassive black hole",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "NH": {
+   "abbr": "NH",
+   "name": "New Hampshire",
+   "proposals": 49,
+   "starsCost": 3855000,
+   "spend10yr": 1745756,
+   "ruralSchools": 257,
+   "ruralStudents": 62819,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Jones, Hickox et al. (2016, ApJ 826, 12)",
+    "institution": "Dartmouth College",
+    "facility": "Chandra",
+    "text": "Intrinsic Eddington ratio distribution of AGN in star-forming galaxies.",
+    "source": "sheet"
+   }
+  },
+  "NJ": {
+   "abbr": "NJ",
+   "name": "New Jersey",
+   "proposals": 56,
+   "starsCost": 3420000,
+   "spend10yr": 2927868,
+   "ruralSchools": 228,
+   "ruralStudents": 111924,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Eriksen, Hughes et al. (2011, ApJL 728, L28)",
+    "institution": "Rutgers Univ.",
+    "facility": "Chandra",
+    "text": "Nonthermal X-ray stripes & cosmic-ray acceleration in Tycho's SNR.",
+    "source": "sheet"
+   }
+  },
+  "NM": {
+   "abbr": "NM",
+   "name": "New Mexico",
+   "proposals": 40,
+   "starsCost": 4815000,
+   "spend10yr": 51818,
+   "ruralSchools": 321,
+   "ruralStudents": 77286,
+   "partnerships": null,
+   "highlight": {
+    "institution": "NRAO Very Large Array, Socorro",
+    "text": "Chandra's X-ray vision is routinely paired with the Very Large Array on New Mexico's Plains of San Agustin to trace black-hole jets in both X-rays and radio",
+    "facility": "Chandra + VLA",
+    "source": "draft"
+   }
+  },
+  "NV": {
+   "abbr": "NV",
+   "name": "Nevada",
+   "proposals": 37,
+   "starsCost": 1875000,
+   "spend10yr": 1456946,
+   "ruralSchools": 125,
+   "ruralStudents": 35265,
+   "partnerships": null,
+   "highlight": {
+    "institution": "UNLV",
+    "text": "A team at UNLV helps lead transformative work on the gas flows around massive black holes, largely using Chandra data",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "NY": {
+   "abbr": "NY",
+   "name": "New York",
+   "proposals": 617,
+   "starsCost": 11880000,
+   "spend10yr": 5862770,
+   "ruralSchools": 792,
+   "ruralStudents": 299873,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Hailey et al. (2018, Nature 556, 70)",
+    "institution": "Columbia Univ.",
+    "facility": "Chandra",
+    "text": "Density cusp of quiescent X-ray binaries near Sagittarius A*.",
+    "source": "sheet"
+   }
+  },
+  "OH": {
+   "abbr": "OH",
+   "name": "Ohio",
+   "proposals": 179,
+   "starsCost": 14790000,
+   "spend10yr": 4447600,
+   "ruralSchools": 986,
+   "ruralStudents": 385680,
+   "partnerships": null,
+   "highlight": {
+    "citation": "S. Lopez, L. Lopez et al. (2023, ApJ 942, 108)",
+    "institution": "Ohio State Univ.",
+    "facility": "Chandra",
+    "text": "Galactic wind element abundance gradients in NGC 253.",
+    "source": "sheet"
+   }
+  },
+  "OK": {
+   "abbr": "OK",
+   "name": "Oklahoma",
+   "proposals": 45,
+   "starsCost": 15330000,
+   "spend10yr": 164355,
+   "ruralSchools": 1022,
+   "ruralStudents": 244043,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Dai & Guerras (2018, ApJL 853, L27)",
+    "institution": "Univ. of Oklahoma",
+    "facility": "Chandra",
+    "text": "Extragalactic planet population via quasar microlensing in RX J1131-1231.",
+    "source": "sheet"
+   }
+  },
+  "OR": {
+   "abbr": "OR",
+   "name": "Oregon",
+   "proposals": 14,
+   "starsCost": 5400000,
+   "spend10yr": 140650,
+   "ruralSchools": 360,
+   "ruralStudents": 84304,
+   "partnerships": null,
+   "highlight": {
+    "institution": "Oregon State Univ.",
+    "text": "A team at Oregon State mapped the first astrophysical source ever detected in both gravitational waves and light, with Chandra",
+    "facility": "Chandra",
+    "source": "draft"
+   }
+  },
+  "PA": {
+   "abbr": "PA",
+   "name": "Pennsylvania",
+   "proposals": 842,
+   "starsCost": 11535000,
+   "spend10yr": 7359519,
+   "ruralSchools": 769,
+   "ruralStudents": 327567,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Luo, Brandt et al. (2017, ApJS 228, 2)",
+    "institution": "Penn State Univ.",
+    "facility": "Chandra",
+    "text": "7 Ms Chandra Deep Field-South source catalog.",
+    "source": "sheet"
+   }
+  },
+  "RI": {
+   "abbr": "RI",
+   "name": "Rhode Island",
+   "proposals": 2,
+   "starsCost": 510000,
+   "spend10yr": 493352,
+   "ruralSchools": 34,
+   "ruralStudents": 12755,
+   "partnerships": null,
+   "highlight": null
+  },
+  "SC": {
+   "abbr": "SC",
+   "name": "South Carolina",
+   "proposals": 73,
+   "starsCost": 7020000,
+   "spend10yr": 1233605,
+   "ruralSchools": 468,
+   "ruralStudents": 245759,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Marchesi, Ajello et al. (2024, ApJ 964, 132)",
+    "institution": "Clemson Univ.",
+    "facility": "Chandra",
+    "text": "Spatially resolved X-ray analysis of pulsar wind nebula 2FHL J1745.1-3035.",
+    "source": "sheet"
+   }
+  },
+  "SD": {
+   "abbr": "SD",
+   "name": "South Dakota",
+   "proposals": 0,
+   "starsCost": 7245000,
+   "spend10yr": null,
+   "ruralSchools": 483,
+   "ruralStudents": 55157,
+   "partnerships": null,
+   "highlight": null
+  },
+  "TN": {
+   "abbr": "TN",
+   "name": "Tennessee",
+   "proposals": 60,
+   "starsCost": 9825000,
+   "spend10yr": 392092,
+   "ruralSchools": 655,
+   "ruralStudents": 305241,
+   "partnerships": null,
+   "highlight": null
+  },
+  "TX": {
+   "abbr": "TX",
+   "name": "Texas",
+   "proposals": 280,
+   "starsCost": 36435000,
+   "spend10yr": 13621051,
+   "ruralSchools": 2429,
+   "ruralStudents": 990724,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Bhalerao et al. (2019, ApJ 872, 31)",
+    "institution": "UT Arlington",
+    "facility": "Chandra",
+    "text": "Asymmetric iron ejecta and neutron star kick in SNR G292.0+1.8.",
+    "source": "sheet"
+   }
+  },
+  "UT": {
+   "abbr": "UT",
+   "name": "Utah",
+   "proposals": 12,
+   "starsCost": 3135000,
+   "spend10yr": 817349,
+   "ruralSchools": 209,
+   "ruralStudents": 81133,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Moon, Wik et al. (2024, ApJ)",
+    "institution": "Univ. of Utah",
+    "facility": "Chandra/NuSTAR",
+    "text": "X-ray binary population census in the M31 disk.",
+    "source": "sheet"
+   }
+  },
+  "VA": {
+   "abbr": "VA",
+   "name": "Virginia",
+   "proposals": 297,
+   "starsCost": 8895000,
+   "spend10yr": 6629565,
+   "ruralSchools": 593,
+   "ruralStudents": 299844,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Secrest, Satyapal et al. (2012, ApJ 753, 38)",
+    "institution": "George Mason Univ.",
+    "facility": "Chandra",
+    "text": "Low-mass nuclear black hole in bulgeless spiral NGC 4178.",
+    "source": "sheet"
+   }
+  },
+  "VT": {
+   "abbr": "VT",
+   "name": "Vermont",
+   "proposals": 12,
+   "starsCost": 3270000,
+   "spend10yr": 295696,
+   "ruralSchools": 218,
+   "ruralStudents": 48304,
+   "partnerships": null,
+   "highlight": null
+  },
+  "WA": {
+   "abbr": "WA",
+   "name": "Washington",
+   "proposals": 88,
+   "starsCost": 7020000,
+   "spend10yr": 3121585,
+   "ruralSchools": 468,
+   "ruralStudents": 131367,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Baldassare et al. (2022, ApJ 929, 84)",
+    "institution": "Washington State Univ.",
+    "facility": "Chandra",
+    "text": "Enhanced X-ray black hole detection in dense nuclear star clusters.",
+    "source": "sheet"
+   }
+  },
+  "WI": {
+   "abbr": "WI",
+   "name": "Wisconsin",
+   "proposals": 171,
+   "starsCost": 12480000,
+   "spend10yr": 1058823,
+   "ruralSchools": 832,
+   "ruralStudents": 215305,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Heinz et al. (2016, ApJ 825, 15)",
+    "institution": "Univ. of Wisconsin-Madison",
+    "facility": "Chandra",
+    "text": "Giant X-ray dust-scattering light echoes around V404 Cygni.",
+    "source": "sheet"
+   }
+  },
+  "WV": {
+   "abbr": "WV",
+   "name": "West Virginia",
+   "proposals": 40,
+   "starsCost": 5505000,
+   "spend10yr": 268078,
+   "ruralSchools": 367,
+   "ruralStudents": 117066,
+   "partnerships": null,
+   "highlight": {
+    "citation": "Blumer & Safi-Harb (2020, ApJL 904, L21)",
+    "institution": "West Virginia Univ.",
+    "facility": "Chandra",
+    "text": "Diffuse X-ray halo around young magnetar Swift J1818.0-1607.",
+    "source": "sheet"
+   }
+  },
+  "WY": {
+   "abbr": "WY",
+   "name": "Wyoming",
+   "proposals": 24,
+   "starsCost": 2520000,
+   "spend10yr": 83664,
+   "ruralSchools": 168,
+   "ruralStudents": 27330,
+   "partnerships": "ngEHT Antenna on Jelm Mt., partnership led by the University of Wyoming",
+   "highlight": {
+    "citation": "Maithil et al. (2024, MNRAS 528, 1542)",
+    "institution": "Univ. of Wyoming",
+    "facility": "Chandra",
+    "text": "X-ray properties of super-Eddington accreting AGNs.",
+    "source": "sheet"
+   }
+  }
+ }
+}

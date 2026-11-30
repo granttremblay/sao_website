@@ -1,0 +1,81 @@
+{
+ "_README": [
+  "Hand-written fallback highlights for states where the 'SAO Across America' sheet",
+  "says 'None Found' in the science-result column. update_state_data.py merges an",
+  "entry in here ONLY when the sheet has nothing; the moment a real cited result is",
+  "added to the sheet, the sheet wins and the draft is ignored. Delete an entry once",
+  "its state is covered upstream.",
+  "",
+  "Everything here is UNVERIFIED pending Grant's sign-off and is mirrored in the",
+  "'New Facts (Claude)' tab of the sheet. The page marks these with a small",
+  "'pending review' note so a draft can never be mistaken for a cited result.",
+  "",
+  "'note' is provenance for review only - the script strips it before it ships.",
+  "Fields that do ship: text (required), institution, citation, facility.",
+  "States still absent from this file have no defensible result yet, and their",
+  "card falls back to the STARS numbers rather than claim something soft."
+ ],
+ "AK": {
+  "text": "An Alaskan astronomer wrote a popular book inspired by Chandra's images of the X-ray universe.",
+  "facility": "Chandra",
+  "note": "SAO 'Chandra: Discovery in Every State' flyer, Alaska entry. Weakest of the set - replace if a cited Alaskan result turns up."
+ },
+ "FL": {
+  "institution": "NASA Kennedy Space Center",
+  "text": "Chandra launched aboard Space Shuttle Columbia from Kennedy Space Center in July 1999, the heaviest payload the shuttle ever carried",
+  "facility": "Chandra",
+  "note": "New Facts (Claude) tab, 2026-11-28; chandra.harvard.edu/about. Launch mission is STS-93."
+ },
+ "GA": {
+  "institution": "Georgia Tech",
+  "text": "A Georgia Tech group is a globally recognized leader in understanding black holes and neutron stars with Chandra, and in developing its next-generation successor, Lynx",
+  "facility": "Chandra",
+  "note": "SAO 'Chandra: Discovery in Every State' flyer, Georgia entry."
+ },
+ "HI": {
+  "institution": "Submillimeter Array, Maunakea",
+  "text": "SAO operates the Submillimeter Array on Maunakea, a founding station of the Event Horizon Telescope that produced humanity's first image of a black hole",
+  "facility": "SMA",
+  "note": "New Facts (Claude) tab, 2026-11-28; lweb.cfa.harvard.edu/sma. Note the sheet separately credits a Hawai'i astronomer with the 2008 Bruno Rossi Prize for Chandra cluster cosmology (flyer) - either would work."
+ },
+ "KS": {
+  "text": "A Kansas team uses Chandra to study aurorae on Jupiter, and to assess how stars affect the habitability of their planets",
+  "facility": "Chandra",
+  "note": "SAO 'Chandra: Discovery in Every State' flyer, Kansas entry."
+ },
+ "LA": {
+  "institution": "LIGO Livingston",
+  "text": "LIGO's Livingston detector caught the neutron-star merger GW170817, and Chandra then found its X-ray afterglow",
+  "facility": "Chandra",
+  "note": "New Facts (Claude) tab, 2026-11-28; chandra.harvard.edu/photo/2017/gw170817."
+ },
+ "MO": {
+  "institution": "Univ. of Missouri-Kansas City",
+  "text": "A UMKC group continues to lead major advances in our understanding of how galaxies form and evolve using Chandra data",
+  "facility": "Chandra",
+  "note": "SAO 'Chandra: Discovery in Every State' flyer, Missouri entry."
+ },
+ "NE": {
+  "text": "A Nebraska team used Chandra to study the chemical composition of a powerful gaseous outflow driven by a supermassive black hole",
+  "facility": "Chandra",
+  "note": "SAO 'Chandra: Discovery in Every State' flyer, Nebraska entry."
+ },
+ "NV": {
+  "institution": "UNLV",
+  "text": "A team at UNLV helps lead transformative work on the gas flows around massive black holes, largely using Chandra data",
+  "facility": "Chandra",
+  "note": "SAO 'Chandra: Discovery in Every State' flyer, Nevada entry."
+ },
+ "OR": {
+  "institution": "Oregon State Univ.",
+  "text": "A team at Oregon State mapped the first astrophysical source ever detected in both gravitational waves and light, with Chandra",
+  "facility": "Chandra",
+  "note": "SAO 'Chandra: Discovery in Every State' flyer, Oregon entry. The source is GW170817; cross-check against the LA entry so the two cards do not read as duplicates."
+ },
+ "NM": {
+  "institution": "NRAO Very Large Array, Socorro",
+  "text": "Chandra's X-ray vision is routinely paired with the Very Large Array on New Mexico's Plains of San Agustin to trace black-hole jets in both X-rays and radio",
+  "facility": "Chandra + VLA",
+  "note": "Facility fact: the VLA is in Socorro County, NM, and X-ray/radio pairing is standard practice. Grounded but not a specific NM-led result — verify or replace with a cited New Mexico paper. Note the VA entry in the sheet already frames the VLA from Virginia's side (NRAO HQ is in Charlottesville), so check the two read differently."
+ }
+}

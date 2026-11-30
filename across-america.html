@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAO Across America — Smithsonian Astrophysical Observatory</title>
+  <meta name="description"
+    content="An interactive map of the Smithsonian Astrophysical Observatory's reach in all fifty states: STARS classrooms in rural schools, in-state spending, and the science SAO makes possible.">
+
+  <!-- Social sharing (Open Graph + Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://granttremblay.github.io/sao_website/across-america.html">
+  <meta property="og:title" content="SAO Across America">
+  <meta property="og:description"
+    content="Fifty states, one observatory. Explore SAO's rural classrooms, in-state investment, and the discoveries made in every state.">
+  <meta property="og:image" content="https://granttremblay.github.io/sao_website/assets/images/social_card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="The VERITAS telescope under a starry sky with the Smithsonian Astrophysical Observatory logo and the words Discover Wonder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SAO Across America">
+  <meta name="twitter:description"
+    content="Fifty states, one observatory. Explore SAO's rural classrooms, in-state investment, and the discoveries made in every state.">
+  <meta name="twitter:image" content="https://granttremblay.github.io/sao_website/assets/images/social_card.jpg">
+
+  <!-- Geologica is self-hosted — see the note in index.html. Same preload, same reason. -->
+  <link rel="preload" href="assets/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style_v6.css">
+  <link rel="stylesheet" href="assets/css/map_v1.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+
+<body class="page-map">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ======= Header =======
+       Same markup as index.html, with one difference: every in-page anchor is
+       prefixed with index.html, because those sections live on the other page.
+       Nav LEFT, logo RIGHT by DOM order — see the long note in index.html; do
+       not reintroduce `order` here either. main_v4.js drives this header and
+       needs .site-header, .nav-toggle, .site-nav and #year to exist; it guards
+       everything else, so the hero/news/mosaic code simply no-ops here. -->
+  <header class="site-header">
+    <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html#news">News</a>
+      <a href="index.html#impact">Impact</a>
+      <a href="index.html#missions">Missions</a>
+      <a href="index.html#history">Our History</a>
+      <a href="index.html#cfa">The Center for Astrophysics</a>
+      <a href="https://www.si.edu/ohr/jobs" target="_blank" rel="noopener">Careers<span aria-hidden="true">↗</span><span
+          class="visually-hidden">(opens in a new tab)</span></a>
+      <a class="nav-cta" href="https://www.cfa.harvard.edu/?form=FUNGQVTAAKL" target="_blank" rel="noopener">Support
+        SAO<span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+    </nav>
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logos/sao_lockup_horizontal_white.svg"
+        alt="Smithsonian Astrophysical Observatory">
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ======= The map =======
+         The <svg> is built by assets/js/map_v1.js from two committed JSON files:
+         assets/data/us_states.json (Albers USA geometry, generated offline by
+         assets/scripts/generate_us_geometry.mjs) and assets/data/states.json
+         (the numbers, pulled from the "SAO Across America" sheet by
+         assets/scripts/update_state_data.py). Nothing is fetched from a third
+         party at page load. -->
+    <section class="section map-section" id="across-america">
+      <div class="section-head reveal">
+        <p class="kicker">Fifty states, one observatory</p>
+        <h1 class="map-h1">SAO <span class="grad-text">Across America</span></h1>
+        <p class="section-sub">We bring telescopes and standards-aligned curriculum to rural classrooms in every state,
+          we send research dollars to universities and companies in every state, and astronomers in every state turn
+          our observatories into discoveries. Explore the map to see what that looks like where you live.</p>
+      </div>
+
+      <div class="map-stage" id="map-stage" data-mode="idle">
+        <p class="map-hint" id="map-hint">Hover a state to see its numbers</p>
+
+        <!-- On a phone the whole country is ~340px wide, which makes Rhode
+             Island about two pixels across — untappable. This picker is the
+             way in at those sizes. It is populated by map_v1.js (and stays
+             empty, and hidden, if the data never loads). -->
+        <div class="map-picker">
+          <label class="visually-hidden" for="state-picker">Jump to a state</label>
+          <select id="state-picker">
+            <option value="">Choose a state…</option>
+          </select>
+        </div>
+
+        <div class="map-canvas" id="map-canvas">
+          <noscript>
+            <p class="map-noscript">This map is interactive and needs JavaScript. The underlying figures — STARS
+              rural-school reach, ten-year in-state spending, and a representative result from each state — are
+              published in the <a
+                href="https://docs.google.com/spreadsheets/d/19f9mVGWSwOeioqzDk8feY4_Iwuv6PslawKFq3P4e0Ig/edit"
+                target="_blank" rel="noopener">SAO Across America dataset <span aria-hidden="true">↗</span><span
+                  class="visually-hidden">(opens in a new tab)</span></a>.</p>
+          </noscript>
+        </div>
+
+        <!-- The card is in the markup rather than created on the fly so that its
+             live region exists before the first state is ever selected; a live
+             region injected at the same moment as its content is not reliably
+             announced. -->
+        <aside class="statcard" id="statcard" aria-labelledby="statcard-name" hidden>
+          <button class="statcard-close" type="button" aria-label="Close state details">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M4.5 4.5 L11.5 11.5 M11.5 4.5 L4.5 11.5" />
+            </svg>
+          </button>
+          <header class="statcard-head">
+            <!-- h2, not h3: this page's only heading above it is the h1 in
+                 .section-head, so an h3 here skips a level (axe heading-order).
+                 The main page's "section h2 -> card h3" convention does not
+                 apply, because the map has no intermediate section heading. -->
+            <h2 class="statcard-name" id="statcard-name"></h2>
+            <p class="statcard-kicker"></p>
+          </header>
+          <div class="statcard-body"></div>
+          <!-- Credit for the photograph filling this state. Chandra imagery is
+               free to use per NASA guidelines *with the credit given on its
+               image page*, so this line is a condition of use, not a nicety.
+               Text comes from assets/data/state_images.json. -->
+          <p class="statcard-credit"></p>
+        </aside>
+
+        <p class="visually-hidden" id="statcard-live" aria-live="polite"></p>
+      </div>
+
+      <p class="map-footnote">STARS figures are the full statewide opportunity: every rural school in the state, the
+        students who attend them, and what it would cost to reach all of them. In-state spend covers FY2017–FY2026.
+        Science highlights marked <em>pending review</em> are drafts awaiting verification.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <!-- Redundant second link to the same URL as the footer nav below: hidden
+             from assistive tech and the tab order (both halves required). -->
+        <a href="https://science.si.edu" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="footer-logo" src="assets/logos/si_science_horizontal.svg" alt="">
+        </a>
+        <p><strong>Smithsonian Astrophysical Observatory</strong><br>60 Garden Street, Cambridge, MA 02138</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://www.si.edu" target="_blank" rel="noopener">Smithsonian Institution<span
+            class="visually-hidden">(opens in a new tab)</span></a>
+        <a href="https://science.si.edu" target="_blank" rel="noopener">Smithsonian Science<span
+            class="visually-hidden">(opens in a new tab)</span></a>
+        <a href="https://www.cfa.harvard.edu" target="_blank" rel="noopener">Center for Astrophysics<span
+            class="visually-hidden">(opens in a new tab)</span></a>
+        <a href="https://chandra.si.edu" target="_blank" rel="noopener">Chandra X-ray Observatory<span
+            class="visually-hidden">(opens in a new tab)</span></a>
+        <a href="https://www.si.edu/termsofuse" target="_blank" rel="noopener">Terms of Use<span
+            class="visually-hidden">(opens in a new tab)</span></a>
+        <a href="https://www.si.edu/privacy" target="_blank" rel="noopener">Privacy<span class="visually-hidden">(opens
+            in a new tab)</span></a>
+      </nav>
+    </div>
+    <p class="footer-legal">© <span id="year"></span> Smithsonian Institution · The Smithsonian Astrophysical
+      Observatory is a research unit of the Smithsonian Institution, which is a Trust Instrumentality of the United
+      States.</p>
+  </footer>
+
+  <script src="assets/js/main_v4.js"></script>
+  <script src="assets/js/map_v1.js"></script>
+</body>
+
+</html>

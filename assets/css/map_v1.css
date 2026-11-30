@@ -1,0 +1,570 @@
+/* ===========================================================================
+   SAO Across America — interactive state map (across-america.html)
+
+   Loaded AFTER style_v6.css, which supplies every token used here
+   (--si-blue, --si-yellow, --font-display, .section, .kicker, .reveal …).
+   This file only adds what the map needs; it overrides nothing on the main
+   page, and across-america.html is the only page that loads it.
+
+   PATHS: url() resolves against THIS STYLESHEET, not the page. This file sits
+   in assets/css/, so backdrops are "../images/…". If this file ever moves,
+   re-point every url() — a wrong path here fails silently (the CSS still
+   parses, the console stays quiet, the section just renders flat navy).
+   =========================================================================== */
+
+/* ---------- Page shell ----------
+   The map wants a dark field: the state fills are deep-space photographs and
+   they die on paper white. Same treatment as .stats on the main page. */
+
+.page-map {
+  background: var(--si-blue-deepest);
+}
+
+.map-section {
+  background:
+    linear-gradient(180deg, rgba(5, 13, 36, .88) 0%, rgba(5, 13, 36, .72) 45%, rgba(5, 13, 36, .95) 100%),
+    url("../images/milkyway_backdrop.jpg") center top / cover no-repeat,
+    var(--si-blue-deepest);
+  color: var(--white);
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* The page's h1 sits where .section-head's h2 normally does, so it takes the
+   same scale rather than the browser default. */
+.map-h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.12;
+}
+
+.map-section .section-sub {
+  color: rgba(255, 255, 255, .78);
+}
+
+.map-section .kicker {
+  color: var(--si-yellow);
+}
+
+/* ---------- Stage ---------- */
+
+.map-stage {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.map-hint {
+  text-align: center;
+  font-size: .82rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .5);
+  margin-bottom: .6rem;
+  transition: opacity .3s ease;
+}
+
+.map-stage[data-mode="active"] .map-hint {
+  opacity: 0;
+}
+
+/* Touch devices get different wording — there is no hover there. */
+@media (hover: none) {
+  .map-hint::after {
+    content: " (tap)";
+  }
+}
+
+.map-noscript,
+.map-error {
+  text-align: center;
+  color: rgba(255, 255, 255, .8);
+  padding: 4rem 1rem;
+  max-width: 44ch;
+  margin: 0 auto;
+}
+
+.map-footnote {
+  max-width: 820px;
+  margin: 2.2rem auto 0;
+  text-align: center;
+  font-size: .85rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .52);
+}
+
+.map-footnote em {
+  font-style: normal;
+  color: var(--si-yellow);
+}
+
+/* ---------- The map itself ---------- */
+
+.usmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* Room for the lift/glow at the map's edges (Maine, Florida, Alaska). */
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+/* The border colour lives on the GROUP, not on each state, so that the lifted
+   clone can override it by inheritance. Put `stroke` on .usmap-state instead
+   and the clone keeps the thin blue border no matter what the lift rule says:
+   a rule matching the element always beats an inherited value. */
+.usmap-states {
+  stroke: rgba(173, 196, 240, .45);
+  stroke-width: .6;
+  stroke-linejoin: round;
+}
+
+/* Every state. The fill is swapped to url(#fill-XX) by the JS once that
+   state's photograph has loaded; until then this flat navy is what shows,
+   and it is a perfectly good resting state. */
+.usmap-state {
+  fill: #16214a;
+  cursor: pointer;
+  transition: filter .25s ease;
+}
+
+.usmap-state:focus {
+  /* The lift and its dashed keyboard ring are the focus indicator; a browser
+     outline around a state silhouette traces its bounding box, not its shape,
+     which reads as a stray rectangle on the map. */
+  outline: none;
+}
+
+.usmap-chip {
+  stroke: rgba(173, 196, 240, .6);
+  stroke-width: 1;
+}
+
+/* Dim the rest of the country while one state is active, so the lifted state
+   reads. The active state itself is excluded: its clone is painted on the lift
+   layer at full strength, and a dimmed original would show at its edges. */
+.map-stage[data-mode="active"] .usmap-state:not(.is-active) {
+  filter: saturate(.55) brightness(.68);
+}
+
+/* The lift layer: a cloned path for the active state, painted above every
+   other state because SVG has no z-index. It is a clone rather than the real
+   path because re-parenting a focused element drops its focus, and rather
+   than a <use> because shadow-cloned content keeps matching .usmap-state and
+   would ignore these rules. The clone is hit-testable, so the enlarged
+   silhouette does not hand hover to whichever neighbour it now overlaps. */
+.usmap-lift {
+  pointer-events: none;
+}
+
+.usmap-lift-shape {
+  pointer-events: all;
+  cursor: pointer;
+  /* Must restate the resting fill. The clone gets .usmap-lift-shape only, not
+     .usmap-state, so without this it falls back to the SVG default of black
+     and a state with no photograph yet lifts as a black silhouette. A state
+     that does have one carries its pattern as an inline style, which wins. */
+  fill: #16214a;
+  stroke: var(--si-yellow);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1);
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .7));
+  transition: transform .26s cubic-bezier(.2, .9, .3, 1.3);
+}
+
+.map-stage[data-mode="active"] .usmap-lift-shape {
+  transform: scale(1.055);
+}
+
+/* Keyboard focus is distinguished from hover by shape, not by colour alone:
+   solid yellow for the pointer, a white dashed ring for the keyboard. */
+.usmap-lift-shape.is-kb {
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+/* DC is 3.5 x 4.2 units on this projection — unhoverable, and far too small to
+   hold a photograph. It gets a chip out in the Atlantic on a leader line; the
+   chip is the real target, the sliver stays drawn where DC actually is. */
+.usmap-leader {
+  stroke: rgba(173, 196, 240, .5);
+  stroke-width: .7;
+  fill: none;
+}
+
+.usmap-chip-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  fill: rgba(255, 255, 255, .85);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* ---------- Stat card ---------- */
+
+.statcard {
+  position: absolute;
+  z-index: 5;
+  width: min(322px, 86vw);
+  padding: 1rem 1.1rem 1.05rem;
+  border-radius: var(--card-radius);
+  background: linear-gradient(165deg, rgba(10, 22, 56, .97), rgba(5, 13, 36, .98));
+  border: 1px solid rgba(135, 170, 240, .28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .62), 0 0 0 1px rgba(255, 255, 255, .04) inset;
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(.97);
+  transition: opacity .18s ease, transform .22s cubic-bezier(.2, .9, .3, 1.15);
+}
+
+.statcard.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Pinned (clicked, or reached by keyboard) rather than merely hovered: the
+   card becomes interactive so the close button and any links can be used. */
+.statcard.is-pinned {
+  pointer-events: auto;
+  border-color: rgba(255, 205, 0, .4);
+}
+
+.statcard::before {
+  /* Pointer toward the state. Positioned by JS via --arrow-x / --arrow-side. */
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-left: 1px solid rgba(135, 170, 240, .28);
+  border-top: 1px solid rgba(135, 170, 240, .28);
+  left: var(--arrow-x, 50%);
+  transform: translateX(-50%) rotate(45deg);
+  top: -7px;
+}
+
+.statcard[data-arrow="below"]::before {
+  top: auto;
+  bottom: -7px;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.statcard[data-arrow="none"]::before {
+  display: none;
+}
+
+.statcard-close {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  width: 28px;
+  height: 28px;
+  display: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .7);
+  cursor: pointer;
+}
+
+.statcard.is-pinned .statcard-close {
+  display: grid;
+}
+
+.statcard-close:hover {
+  background: rgba(255, 255, 255, .16);
+  color: var(--white);
+}
+
+.statcard-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.statcard-head {
+  padding-right: 1.6rem;
+  margin-bottom: .7rem;
+}
+
+.statcard-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+.statcard-kicker {
+  margin-top: .2rem;
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--si-yellow);
+}
+
+/* Blocks inside the card */
+
+.statblock {
+  padding: .62rem 0;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.statblock:first-child {
+  border-top: 0;
+  padding-top: .1rem;
+}
+
+.statblock-head {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .45rem;
+}
+
+.statblock-head .statblock-title {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .55);
+}
+
+/* The STARS lockup is a white wordmark; it sits on the card's navy, so it
+   needs no scrim. 30px matches the accordion's .impact-logo scale. */
+.statblock-logo {
+  height: 20px;
+  width: auto;
+  flex: none;
+}
+
+.statblock-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: var(--si-yellow);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.statblock-icon.is-science {
+  fill: var(--si-yellow);
+  stroke: none;
+}
+
+.statgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .55rem .9rem;
+}
+
+.statgrid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.stat {
+  min-width: 0;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+  display: block;
+}
+
+.stat-value.is-small {
+  font-size: 1.08rem;
+}
+
+.stat-value.is-empty {
+  color: rgba(255, 255, 255, .34);
+  font-weight: 500;
+}
+
+.stat-label {
+  display: block;
+  margin-top: .12rem;
+  font-size: .73rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, .58);
+}
+
+/* Science highlight */
+
+.statscience-text {
+  font-size: .845rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .9);
+}
+
+.statscience-meta {
+  margin-top: .45rem;
+  font-size: .72rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .5);
+}
+
+.statscience-inst {
+  color: var(--si-cyan);
+  font-weight: 600;
+}
+
+.statscience-flag {
+  display: inline-block;
+  margin-top: .45rem;
+  padding: .12rem .45rem;
+  border-radius: 999px;
+  font-size: .64rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--si-yellow);
+  background: rgba(255, 205, 0, .12);
+  border: 1px solid rgba(255, 205, 0, .3);
+}
+
+/* ---------- Mobile: the card becomes a sheet ----------
+   Below 760px the map is too small for a floating card to sit anywhere useful
+   without covering the state it describes. */
+
+@media (max-width: 760px) {
+  .statcard {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: auto;
+    max-height: 72vh;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+    transform: translateY(100%);
+    transition: transform .28s cubic-bezier(.2, .9, .3, 1.05), opacity .2s ease;
+  }
+
+  .statcard.is-open {
+    transform: translateY(0);
+  }
+
+  .statcard::before {
+    display: none;
+  }
+
+  /* On touch there is no hover, so every card is a pinned one. */
+  .statcard-close {
+    display: grid;
+  }
+
+  .map-footnote {
+    padding-bottom: 2rem;
+  }
+}
+
+/* ---------- Reduced motion ----------
+   Keep the state highlight (it is the whole point) but drop the travel: no
+   scale on the geometry, no slide on the card. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .usmap-lift-shape,
+  .map-stage[data-mode="active"] .usmap-lift-shape {
+    transform: none;
+    transition: none;
+  }
+
+  .statcard {
+    transform: none;
+    transition: opacity .12s linear;
+  }
+
+  .statcard.is-open {
+    transform: none;
+  }
+
+  @media (max-width: 760px) {
+
+    .statcard,
+    .statcard.is-open {
+      transform: none;
+    }
+  }
+}
+
+/* ---------- Mobile state picker ----------
+   At phone widths the map is roughly 340px across, which puts Rhode Island at
+   about two pixels — no thumb can hit it. The picker is the real way in down
+   there. It is hidden above 760px, where the map itself is the better control.
+   It is a plain <select>, so it inherits the platform's own accessible
+   behaviour rather than a bespoke listbox that would need reimplementing. */
+
+.map-picker {
+  display: none;
+  margin: 0 auto 1rem;
+  max-width: 320px;
+}
+
+.map-picker select {
+  width: 100%;
+  padding: .6rem .8rem;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--white);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(135, 170, 240, .35);
+  border-radius: 10px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, .6) 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, .6) 50%, transparent 50%);
+  background-position: right 1.1rem center, right .85rem center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.map-picker select option {
+  /* Safari and Firefox render option text on the system menu background, not
+     the control's, so white-on-white without this. */
+  color: var(--ink);
+  background: var(--white);
+}
+
+@media (max-width: 760px) {
+  .map-picker {
+    display: block;
+  }
+}
+
+/* Image credit. Chandra imagery may be reused per NASA guidelines with the
+   credit from its own image page, so this line is a condition of use. Small
+   and quiet, but always present when a state has a photograph. */
+
+.statcard-credit {
+  margin-top: .7rem;
+  padding-top: .6rem;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-size: .66rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .42);
+}
+
+.statcard-credit:empty {
+  display: none;
+}

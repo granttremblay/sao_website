@@ -1,0 +1,308 @@
+{
+ "AK": {
+  "file": "ak.jpg",
+  "credit": "The Tarantula Nebula. Credit: X-ray (Chandra): NASA/CXC/Penn State Univ./L. Townsley et al.; IR (Spitzer): NASA/JPL/PSU/L.Townsley et al. IR (JWST): NASA/ESA/CSA/STScI/JWST ERO Production Team; Optical (Hubble): NASA/STScI",
+  "alt": "The Tarantula Nebula, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2023/30dor/"
+ },
+ "AL": {
+  "file": "al.jpg",
+  "credit": "Abell 2256 — the merging cluster studied by UAH astronomers. Credit: X-ray: Chandra: NASA/CXC/Univ. of Bolonga/K. Rajpurohit et al.; XMM-Newton: ESA/XMM-Newton/Univ. of Bolonga/K. Rajpurohit et al. Radio: LOFAR: LOFAR/ASTRON; GMRT: NCRA/TIFR/GMRT; VLA: NSF/NRAO/VLA; Optical/IR: Pan-STARRS",
+  "alt": "Abell 2256 — the merging cluster studied by UAH astronomers, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2023/a2256/"
+ },
+ "AR": {
+  "file": "ar.jpg",
+  "credit": "The ULX in M51. Credit: X-ray: NASA/CXC/Caltech/M. Brightman et al.; Optical: NASA/STScI",
+  "alt": "The ULX in M51, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/m51/"
+ },
+ "AZ": {
+  "file": "az.jpg",
+  "credit": "SAO's MMT Observatory on Mount Hopkins, at the Fred Lawrence Whipple Observatory in Arizona. Credit: SAO",
+  "alt": "The MMT Observatory dome on Mount Hopkins, Arizona",
+  "source": "assets/images/hero_images/mmt.jpg"
+ },
+ "CA": {
+  "file": "ca.jpg",
+  "credit": "El Gordo, a merging galaxy cluster whose gas and dark matter pull apart. Credit: X-ray: NASA/CXC/Rutgers/J. Hughes et al.; Infrared: NASA/ESA/CSA, J.M. Diego (IFCA), B.Frye (Univ. of Arizona), P.Kamieneski, T.Carleton & R.Windhorst (ASU); Image processing: X-ray: L. Frattare; J. Major, K.Arcand (SAO). Infrared: A.Pagan (STScI), J.Summers (ASU), J.C.J.D'Silva (UWA), A.M.Koekemoer (STScI), A.Robotham (UWA), R.Windhorst (ASU)",
+  "alt": "El Gordo, a merging galaxy cluster whose gas and dark matter pull apart, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2023/elgordo/"
+ },
+ "CO": {
+  "file": "co.jpg",
+  "credit": "SDSS J1354+1327, the CU Boulder episodic black-hole outflow. Credit: X-ray NASA/CXC/University of Colorado/J. Comerford et al.; Optical: NASA/STScI",
+  "alt": "SDSS J1354+1327, the CU Boulder episodic black-hole outflow, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/j1354/"
+ },
+ "CT": {
+  "file": "ct.jpg",
+  "credit": "UHZ1, the Yale-led early overmassive black hole. Credit: NASA/STScI/Leah Hustak",
+  "alt": "UHZ1, the Yale-led early overmassive black hole, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2023/uhz1/"
+ },
+ "DC": {
+  "file": "dc.jpg",
+  "credit": "The pulsar PSR J2030+4415. Credit: NASA/CXC/Stanford Univ./M. de Vries",
+  "alt": "The pulsar PSR J2030+4415, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2022/j2030/"
+ },
+ "DE": {
+  "file": "de.jpg",
+  "credit": "Sagittarius A*. Credit: Koushik Chatterjee (BHI, Harvard University) using code H-AMR (Liska et al. 2019). For more details of these simulations of Sgr A* and its flaring see Chatterjee et al. (2021) and Ripperda et al. (2022)",
+  "alt": "Sagittarius A*, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2022/sgra/"
+ },
+ "FL": {
+  "file": "fl.jpg",
+  "credit": "The launch of NASA's Chandra X-ray Observatory aboard the Space Shuttle Columbia from Kennedy Space Center, July 23, 1999. Credit: NASA",
+  "alt": "Space Shuttle Columbia lifting off carrying the Chandra X-ray Observatory",
+  "source": "assets/images/hero_images/chandra_launch.jpg"
+ },
+ "GA": {
+  "file": "ga.jpg",
+  "credit": "The globular cluster Terzan 5. Credit: NASA/CXC/Univ. of Amsterdam/N.Degenaar, et al",
+  "alt": "The globular cluster Terzan 5, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2020/terzan5/"
+ },
+ "HI": {
+  "file": "hi.jpg",
+  "credit": "The M87 jet, imaged by the Event Horizon Telescope. Credit: X-ray: NASA/CXC/Univ. Laval/C. Poitras et al.; IR: NASA/CSA/STScI; Radio:NSF/NRAO/VLA; Optical: NASA/ESA/STScI; Image Processing: NASA/CXC/SAO/L. Frattare",
+  "alt": "The M87 jet, imaged by the Event Horizon Telescope, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2026/m87/"
+ },
+ "IA": {
+  "file": "ia.jpg",
+  "credit": "The star-forming region NGC 602. Credit: X-ray: NASA/CXC/SAO; Optical: Clow, M.; Image Processing: NASA/CXC/SAO/L. Frattare and K. Arcand); View Animated Version",
+  "alt": "The star-forming region NGC 602, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2024/ngc602/"
+ },
+ "ID": {
+  "file": "id.jpg",
+  "credit": "The Helix Nebula. Credit: X-ray: NASA/CXC/SAO/Univ Mexico/S. Estrada-Dorado et al.; Ultraviolet: NASA/JPL; Optical: NASA/ESA/STScI (M. Meixner)/NRAO (T.A. Rector); Infrared: ESO/VISTA/J. Emerson; Image Processing: NASA/CXC/SAO/K. Arcand",
+  "alt": "The Helix Nebula, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2025/helix/"
+ },
+ "IL": {
+  "file": "il.jpg",
+  "credit": "The Coma Cluster, where UChicago measured plasma viscosity. Credit: X-ray: NASA/CXC/Univ. of Chicago, I. Zhuravleva et al, Optical: SDSS",
+  "alt": "The Coma Cluster, where UChicago measured plasma viscosity, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/coma/"
+ },
+ "IN": {
+  "file": "in.jpg",
+  "credit": "Cassiopeia A, home of Purdue's Green Monster. Credit: Chandra: NASA/CXC/SAO; IXPE: NASA/MSFC",
+  "alt": "Cassiopeia A, home of Purdue's Green Monster, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2022/casa_streams/"
+ },
+ "KS": {
+  "file": "ks.jpg",
+  "credit": "Uranus in X-rays. Credit: X-ray: NASA/CXO/University College London/W. Dunn et al; infrared: W.M. Keck Observatory",
+  "alt": "Uranus in X-rays, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2021/uranus/"
+ },
+ "KY": {
+  "file": "ky.jpg",
+  "credit": "The Northern Clump, a galaxy group outskirt. Credit: X-ray: (Chandra: NASA/CXC/Univ. Bonn/A. Veronica et al; XMM-Newton: ESA/XMM-Newton); Optical: DES/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA; Radio: CSIRO/ASKAP/EMU",
+  "alt": "The Northern Clump, a galaxy group outskirt, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2021/nclump/"
+ },
+ "LA": {
+  "file": "la.jpg",
+  "credit": "GW170817, caught by LIGO Livingston. Credit: NASA/CXC/M.Weiss",
+  "alt": "GW170817, caught by LIGO Livingston, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/gw170817/"
+ },
+ "MA": {
+  "file": "ma.jpg",
+  "credit": "The Phoenix Cluster, discovered by an MIT-led team. Credit: X-ray: NASA/CXC/MIT/M.McDonald et al; Radio: NRAO/VLA; Optical: NASA/STScI",
+  "alt": "The Phoenix Cluster, discovered by an MIT-led team, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/phoenix/"
+ },
+ "MD": {
+  "file": "md.jpg",
+  "credit": "Intermediate-mass black holes in the COSMOS Legacy Survey. Credit: X-ray: NASA/CXC/GSFC/F. Civano et al.; NASA/CXC/ICE/M.Mezcua et al.; Infrared: NASA/JPL-Caltech; Illustration: NASA/CXC/A.Hobart",
+  "alt": "Intermediate-mass black holes in the COSMOS Legacy Survey, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/imbhs/"
+ },
+ "ME": {
+  "file": "me.jpg",
+  "credit": "Obscured AGN in the Chandra Deep Field South. Credit: NASA/CXC/Penn State/B.Luo et al",
+  "alt": "Obscured AGN in the Chandra Deep Field South, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2020/cdfsagn/"
+ },
+ "MI": {
+  "file": "mi.jpg",
+  "credit": "ASASSN-14li, the tidal disruption event studied at Michigan. Credit: X-ray: NASA/CXC/MIT/D. Pasham et al: Optical: HST/STScI/I. Arcavi",
+  "alt": "ASASSN-14li, the tidal disruption event studied at Michigan, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/bhspin/"
+ },
+ "MN": {
+  "file": "mn.jpg",
+  "credit": "The nebula IC 5146. Credit: X-ray: NASA/CXC/SAO; Infrared: NASA/JPL/Caltech(WISE); Optical: M. Adler, B. Wilson; Image Processing: NASA/CXC/SAO/L. Frattare",
+  "alt": "The nebula IC 5146, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2026/heart/"
+ },
+ "MO": {
+  "file": "mo.jpg",
+  "credit": "A gallery of galaxies. Credit: NASA/CXC/SAO",
+  "alt": "A gallery of galaxies, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2026/galaxies/"
+ },
+ "MS": {
+  "file": "ms.jpg",
+  "credit": "Eta Carinae. Credit: A. Fujii, J. Morse (BoldlyGo Inst), N. Smith (U Arizona), Hubble SM4 ERO Team, NASA, ESA, STScI, JPL-Caltech, CXC, ESO, NOAO, AURA, NSF",
+  "alt": "Eta Carinae, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2022/etacar/"
+ },
+ "MT": {
+  "file": "mt.jpg",
+  "credit": "The dwarf galaxy NGC 4424. Credit: X-ray: NASA/CXC/Swinburne Univ. of Technology/A. Graham et al.; Optical: NASA/ESA/STScI",
+  "alt": "The dwarf galaxy NGC 4424, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2022/ngc4424/"
+ },
+ "NC": {
+  "file": "nc.jpg",
+  "credit": "Kes 75, the pulsar wind nebula measured at NC State. Credit: X-ray: NASA/CXC/NCSU/S. Reynolds; Optical: PanSTARRS",
+  "alt": "Kes 75, the pulsar wind nebula measured at NC State, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/kes75/"
+ },
+ "ND": {
+  "file": "nd.jpg",
+  "credit": "The Carina Nebula. Credit: X-ray: NASA/CXC/SAO; Optical: CTIO/NOIRLab/NSF/AURA/N.Smith(Univ of Minnesota); Infrared: NASA/ESA/CSA/STScI; Image Processing: NASA/CXC/SAO/L. Frattare",
+  "alt": "The Carina Nebula, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2026/reaper/"
+ },
+ "NE": {
+  "file": "ne.jpg",
+  "credit": "Superbubbles in NGC 3079. Credit: NASA/CXC/University of Michigan/J-T Li et al",
+  "alt": "Superbubbles in NGC 3079, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/ngc3079/"
+ },
+ "NH": {
+  "file": "nh.jpg",
+  "credit": "Supermassive black hole growth. Credit: X-ray: NASA/CXC/Univ. of Bologna/F. Ubertosi; Insets Radio: NSF/NRAO/VLBA; Wide field Image: Optical/IR: Univ. of Hawaii/Pan-STARRS; Image Processing: NASA/CXC/SAO/N. Wolk",
+  "alt": "Supermassive black hole growth, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2026/bhgrowth/"
+ },
+ "NJ": {
+  "file": "nj.jpg",
+  "credit": "Tycho's supernova remnant, where Rutgers found X-ray stripes. Credit: RIKEN/G. Ferrand, et al & NASA/CXC/SAO/A. Jubett, N. Wolk & K. Arcand",
+  "alt": "Tycho's supernova remnant, where Rutgers found X-ray stripes, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/tycho/"
+ },
+ "NM": {
+  "file": "nm.jpg",
+  "credit": "The supernova remnant IC 443. Credit: IC443 Simulation: INAF/S. Ustamujic et al.; X-ray data: NASA/CXC/MSFC/D.Swartz et al.; VR model: NASA/CXC/Brown Univ./A.Dupuis et al",
+  "alt": "The supernova remnant IC 443, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2021/ic443/"
+ },
+ "NV": {
+  "file": "nv.jpg",
+  "credit": "Cygnus A and its black-hole-driven gas flows. Credit: NASA/CXC/M.Weiss",
+  "alt": "Cygnus A and its black-hole-driven gas flows, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/cyga/"
+ },
+ "NY": {
+  "file": "ny.jpg",
+  "credit": "The swarm of black holes around Sagittarius A*. Credit: NASA/CXC/Columbia Univ./C. Hailey et al",
+  "alt": "The swarm of black holes around Sagittarius A*, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/sgra_swarm/"
+ },
+ "OH": {
+  "file": "oh.jpg",
+  "credit": "NGC 253 and its galactic wind, mapped at Ohio State. Credit: X-ray: NASA/CXC/The Ohio State Univ/S. Lopez et al.; Optical: ESO/La Silla Observatory",
+  "alt": "NGC 253 and its galactic wind, mapped at Ohio State, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2023/ngc253/"
+ },
+ "OK": {
+  "file": "ok.jpg",
+  "credit": "The gravitationally lensed quasar Q2237+0305. Credit: NASA/CXC/Univ. of Oklahoma/X. Dai et al",
+  "alt": "The gravitationally lensed quasar Q2237+0305, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/quasars/"
+ },
+ "OR": {
+  "file": "or.jpg",
+  "credit": "GRB 150101B, a kilonova. Credit: X-ray: NASA/CXC/GSFC/UMC/E. Troja et al.; Optical and infrared: NASA/STScI",
+  "alt": "GRB 150101B, a kilonova, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/kilonova/"
+ },
+ "PA": {
+  "file": "pa.jpg",
+  "credit": "The Chandra Deep Field South, catalogued at Penn State. Credit: X-ray: NASA/CXC/SAO, Optical: NASA/STScI, Radio: NSF/NRAO/VLA",
+  "alt": "The Chandra Deep Field South, catalogued at Penn State, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2018/cdfs_bh/"
+ },
+ "RI": {
+  "file": "ri.jpg",
+  "credit": "The planetary nebula IC 4593. Credit: X-ray: NASA/CXC/UNAM/J. Toalá et al.; Optical: NASA/STScI",
+  "alt": "The planetary nebula IC 4593, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2020/ic4593/"
+ },
+ "SC": {
+  "file": "sc.jpg",
+  "credit": "The pulsar wind nebula MSH 15-52. Credit: NASA/SAO/NCSU/Borkowski et al",
+  "alt": "The pulsar wind nebula MSH 15-52, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2021/msh1552/"
+ },
+ "SD": {
+  "file": "sd.jpg",
+  "credit": "The supernova remnant SN 1006. Credit: X-ray: NASA/CXC/SAO (Chandra); NASA/MSFC/Nanjing Univ./P. Zhou et al. (IXPE); IR: NASA/JPL/CalTech/Spitzer; Image Processing: NASA/CXC/SAO/J.Schmidt",
+  "alt": "The supernova remnant SN 1006, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2023/sn1006/"
+ },
+ "TN": {
+  "file": "tn.jpg",
+  "credit": "Kepler's supernova remnant. Credit: NASA/CXC/Univ of Texas at Arlington/M. Millard et al",
+  "alt": "Kepler's supernova remnant, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2020/kepler/"
+ },
+ "TX": {
+  "file": "tx.jpg",
+  "credit": "G292.0+1.8, where UT Arlington measured the neutron star kick. Credit: X-ray: NASA/CXC/SAO/L. Xi et al",
+  "alt": "G292.0+1.8, where UT Arlington measured the neutron star kick, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2022/g292/"
+ },
+ "UT": {
+  "file": "ut.jpg",
+  "credit": "The X-ray binary MAXI J1820+070. Credit: NASA/CXC/M.Weiss",
+  "alt": "The X-ray binary MAXI J1820+070, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2020/maxij1820/"
+ },
+ "VA": {
+  "file": "va.jpg",
+  "credit": "Mrk 462, a dwarf galaxy black hole. Credit: X-ray: NASA/CXC/Dartmouth Coll./J. Parker & R. Hickox; Optical/IR: Pan-STARRS",
+  "alt": "Mrk 462, a dwarf galaxy black hole, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2022/mrk462/"
+ },
+ "VT": {
+  "file": "vt.jpg",
+  "credit": "The supernova remnant RCW 86. Credit: X-ray: NASA/CXC/Univ. of Bologna/F. Ubertosi; Insets Radio: NSF/NRAO/VLBA; Wide field Image: Optical/IR: Univ. of Hawaii/Pan-STARRS; Image Processing: NASA/CXC/SAO/N. Wolk",
+  "alt": "The supernova remnant RCW 86, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2026/rcw86/"
+ },
+ "WA": {
+  "file": "wa.jpg",
+  "credit": "Omega Centauri, a dense nuclear star cluster. Credit: X-ray: NASA/CXC/San Francisco State Univ./A. Cool et al.; Optical: NASA/ESA/STScI/AURA; Image Processing: NASA/CXC/SAO/N. Wolk",
+  "alt": "Omega Centauri, a dense nuclear star cluster, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2023/spiders/"
+ },
+ "WI": {
+  "file": "wi.jpg",
+  "credit": "V404 Cygni and its dust-scattering light echoes. Credit: X-ray: NASA/CXC/U.Wisc-Madison/S. Heinz et al.; Optical/IR: Pan-STARRS",
+  "alt": "V404 Cygni and its dust-scattering light echoes, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2021/v404cyg/"
+ },
+ "WV": {
+  "file": "wv.jpg",
+  "credit": "The young magnetar Swift J1818.0-1607, studied at WVU. Credit: X-ray: NASA/CXC/Univ. of West Virginia/H. Blumer; Infrared (Spitzer and Wise): NASA/JPL-CalTech/Spitzer",
+  "alt": "The young magnetar Swift J1818.0-1607, studied at WVU, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2021/j1818/"
+ },
+ "WY": {
+  "file": "wy.jpg",
+  "credit": "The Teacup quasar. Credit: X-ray: NASA/CXC/Univ. of Cambridge/G. Lansbury et al; Optical: NASA/STScI/W. Keel et al",
+  "alt": "The Teacup quasar, a Chandra X-ray Observatory image",
+  "source": "https://chandra.harvard.edu/photo/2019/teacup/"
+ }
+}

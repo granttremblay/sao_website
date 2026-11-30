@@ -10,17 +10,29 @@ Deployed via GitHub Pages from the `main` branch root — every push to `main` g
 
 ```
 index.html                  Single-page site (hero, stats, impact, missions, history, CfA, footer)
+across-america.html         "SAO Across America" — interactive fifty-state map (see below).
+                            Standalone page; shares the header, footer and stylesheet with
+                            index.html and is not yet linked from the nav.
 assets/
   css/style_v6.css          All styles; brand colors as CSS variables in :root;
                             @font-face for the self-hosted Geologica at the top
+  css/map_v1.css            Styles for across-america.html only (loaded after style_v6.css)
   fonts/                    Geologica variable woff2 (latin, latin-ext) — self-hosted,
                             no third-party font request (see below)
   js/main_v4.js             Interactions: nav, scroll reveals, hero backdrops,
                             rotating stat, photo mosaic, news feed,
                             impact accordion (incl. Our Top Discoveries), timeline
+  js/map_v1.js              The state map: geometry, hover/keyboard selection, stat card
   logos/                    SI/AO (sao_lockup_*.svg), CfA, Smithsonian Science, STARS,
                             AstroAI, NASA SciX (SVG) — all fully outlined, no live text
   data/news.json            CfA news feed data (auto-generated — do not hand-edit)
+  data/us_states.json       Albers USA state outlines for the map (generated — see below)
+  data/states.json          Per-state numbers from the "SAO Across America" sheet
+                            (auto-generated — do not hand-edit)
+  data/state_highlights_draft.json
+                            Hand-written fallback science highlights, used only where the
+                            sheet says "None Found"
+  data/state_images.json    Which photograph fills each state, plus its credit
   images/                   Web-optimized JPEGs used by the site
     card_images/            Mission card photos (~900px wide JPEG, q70-75; .png/.webp
                             masters dropped here stay local and are gitignored)
@@ -29,6 +41,7 @@ assets/
     hero_images/            Static hero backdrops (high-res JPEGs; masters in originals/)
     history_images/         Timeline photos
     mosaic/                 600x600 tiles for the rotating stats mosaic
+    states/                 State map fills, cropped per state (masters in originals/)
     mosaic_sources/         Raw drop folder for new mosaic images (gitignored)
     news/                   Cached CfA news images (auto-generated)
   favicon.svg               Smithsonian sunburst (+ PNG fallbacks)
@@ -37,8 +50,11 @@ assets/
     add_hero_images.sh      Hero backdrop image pipeline (see below)
     add_discovery_images.sh Our Top Discoveries image pipeline (see below)
     add_logo.sh             Partner/mission logo pipeline + --logo-h knob (see below)
+    add_state_images.sh     State map fill pipeline (see below)
     update_news.py          CfA news feed scraper (see below)
+    update_state_data.py    Pulls the "SAO Across America" sheet into states.json (see below)
     refresh_news.sh         Cron wrapper for update_news.py (self-hosted deploys)
+    generate_us_geometry.mjs  One-off Albers USA geometry generator (see below)
 .github/workflows/
   update-news.yml           Daily Action that refreshes the news feed
 ```
@@ -575,6 +591,203 @@ Two traps when judging a new frame:
   high-contrast subject sitting behind centred text can't be rescued by any strength that still
   leaves the photo worth showing. Recrop or replace it instead.
 
+## "SAO Across America" — the interactive state map
+
+`across-america.html` is a standalone page: every state is a button, hovering (or tapping,
+or arrowing onto) one lifts it out of the map and opens a card with that state's STARS
+reach, SAO in-state spending and a representative science result. It shares the header,
+footer and `style_v6.css` with `index.html` and adds `assets/css/map_v1.css` +
+`assets/js/map_v1.js`. **It is not linked from the nav yet** — add a link when you want it
+discoverable.
+
+`main_v4.js` runs on this page too and is deliberately untouched: it already guards every
+section it cannot find, and its `.hero-logo` branch has an `else` that reveals the header
+lockup immediately, which is exactly right for a sub-page. It does need `.site-header`,
+`.nav-toggle`, `.site-nav` and `#year` to exist — keep all four if you ever trim the
+header or footer here.
+
+### The three data files
+
+Nothing is fetched from a third party at page load. The page reads:
+
+| File | What it is | Regenerate with |
+| --- | --- | --- |
+| `assets/data/us_states.json` | Albers USA state outlines (path, bbox, centroid) | `assets/scripts/generate_us_geometry.mjs` (rarely) |
+| `assets/data/states.json` | The numbers, from the Google Sheet | `python3 assets/scripts/update_state_data.py` |
+| `assets/data/state_images.json` | Which photo fills each state + its credit | `assets/scripts/add_state_images.sh` |
+
+Only `state_highlights_draft.json` is hand-edited. **Never hand-edit `states.json`** — it is
+overwritten wholesale by the script.
+
+### Updating the numbers
+
+The source of truth is the **SAO Across America** Google Sheet, `Master Data` tab. Edit it
+there, then:
+
+```bash
+python3 assets/scripts/update_state_data.py
+```
+
+It pulls the sheet's CSV export, matches columns **by header text** (so inserting a column
+upstream does not silently shift the data), and writes `assets/data/states.json`. Commit the
+result.
+
+It **refuses to write** if fewer than 51 states parse, or if the sheet is missing a row for a
+state the map draws — the same guard `update_news.py` has, for the same reason: a failed or
+reshaped fetch must never blank the map. The previous good JSON simply stays. Preserve that
+behaviour. The script needs the sheet to stay link-shared (it reads the public CSV export).
+
+Puerto Rico is in the sheet but is skipped: `geoAlbersUsa` has no projection for it. DC is on
+the map but has no STARS rural figures, and the card renders those as em-dashes.
+
+### Science highlights, and the ones still missing
+
+Column D of `Master Data` carries a cited result per state, e.g.
+
+> Clowe et al. (2006, ApJL 648, L109) — Univ. of Arizona: Direct empirical proof of dark
+> matter in the Bullet Cluster (Chandra)
+
+`update_state_data.py` splits that into citation / institution / result / facility for the
+card. Anything that does not match the pattern degrades to plain text, which still renders
+fine.
+
+Where the sheet says "None Found", the script falls back to
+`assets/data/state_highlights_draft.json`. Those entries are **unverified drafts**, carry a
+yellow "Pending review" badge on the card, and are mirrored in the sheet's
+`New Facts (Claude)` tab for sign-off. A real entry in column D always wins, so the fix for a
+draft is simply to fill in the sheet.
+
+**Eight states still have no science highlight at all: ID, MN, MS, ND, RI, SD, TN, VT.**
+Their cards show STARS numbers and a neutral "still being compiled" line rather than claim
+something unverified. Add a cited result to column D for any of them and it appears on the
+next script run — no code change.
+
+### The map geometry
+
+`assets/data/us_states.json` was generated once, offline, and committed. There is no build
+step and the page has no dependency on node or d3. Regenerate only to change the projection,
+the canvas size, or the simplification level:
+
+```bash
+cd /tmp && mkdir geo && cd geo && npm init -y
+npm install d3-geo topojson-client topojson-simplify us-atlas
+node ~/Repositories/sao_website/assets/scripts/generate_us_geometry.mjs 0.3
+cp geometry.json ~/Repositories/sao_website/assets/data/us_states.json
+```
+
+The argument is the fraction of vertices to keep. **0.3 is what shipped** — 54KB of path data
+with Cape Cod, Long Island, the Delmarva peninsula and Michigan's Upper Peninsula all still
+legible; 0.6 doubles the bytes for no visible gain.
+
+Simplification happens in **topology space** (`presimplify`/`simplify` on the topology, not on
+extracted features) so a border shared by two states keeps identical vertices on both sides.
+Simplify the features separately and you get hairline gaps and overlaps along every state
+line.
+
+### Adding or changing a state's photograph
+
+Drop a master into `assets/images/states/originals/` named by postal abbreviation
+(`AZ.jpg`, `TX.png`, …; that folder is gitignored) and run:
+
+```bash
+./assets/scripts/add_state_images.sh
+```
+
+```bash
+./assets/scripts/add_state_images.sh --force AZ
+```
+
+It crops each image to that state's own aspect ratio on the projection, scales it to the size
+the state actually renders at (Rhode Island gets ~96px, Texas ~420px), writes
+`assets/images/states/<abbr>.jpg`, and merges an entry into `state_images.json`.
+
+**The merge is non-destructive**: an existing entry keeps its `credit` and `alt` exactly as
+written and only `file` is touched, so a full `--force` regeneration of all 51 images cannot
+lose a credit. This is why the manifest is JSON rather than a `STATE_IMAGES` object inside
+`map_v1.js` — the hero and mosaic manifests live in the JS, and their scripts have to rewrite
+code around hand-written prose to update it, which is exactly how `add_hero_images.sh` once
+destroyed credits. Don't "unify" this back into the JS.
+
+The whole set is currently **~0.82MB for 51 images**; the script warns past ~1.6MB. Lower
+`DENSITY` or `QUALITY` in the script if you blow through it.
+
+Two knobs, both environment variables, because most Chandra frames are a small bright object
+in a wide field of black sky — scale the whole frame into a state and the state reads as a
+hole in the map:
+
+- `ZOOM` (default `0.68`) crops into the centre before the cover-resize. Override per state:
+  `ZOOM_OVERRIDES="FL=0.32 AZ=0.55"`.
+- `FOCUS_OVERRIDES="FL=left"` moves that crop off-centre (`left|right|top|bottom|center`),
+  the same idea as `focus` on a `HERO_MANIFEST` entry. The Chandra launch photograph is the
+  reason this exists: the shuttle is hard left with 60% black sky to the right, so a centred
+  crop of it is a literally black rectangle (mean luminance 1.6/255 — it looked like Florida
+  had been deleted from the map).
+
+To check whether a new fill is too dark, measure it rather than squinting — paste into the
+console on the page:
+
+```js
+const m = await (await fetch("assets/data/state_images.json")).json();
+const c = document.createElement("canvas"), x = c.getContext("2d", {willReadFrequently: true});
+for (const [abbr, e] of Object.entries(m)) {
+  const i = new Image(); i.src = "assets/images/states/" + e.file; await i.decode();
+  c.width = c.height = 48; x.drawImage(i, 0, 0, 48, 48);
+  const d = x.getImageData(0, 0, 48, 48).data; let s = 0;
+  for (let k = 0; k < d.length; k += 4) s += 0.2126*d[k] + 0.7152*d[k+1] + 0.0722*d[k+2];
+  console.log(abbr, (s / (d.length/4)).toFixed(1));
+}
+```
+
+Under ~10 means re-crop it. Plenty of states sit in the teens and look right — deep sky is
+dark, and the state still reads because of its stroke.
+
+**Credits are a condition of use, not a nicety.** Chandra imagery carries no copyright for
+material produced under NAS8-03060, but NASA's guidelines ask for the credit given on each
+image's own page, so every entry in `state_images.json` has one and the card prints it. The
+credits were scraped from two different page templates (`div.photo_credit` on newer releases,
+a "Fast Facts" table row on older ones); if you add an image by hand, copy the credit from its
+Chandra page rather than writing a generic "NASA/CXC/SAO".
+
+Where the pool allowed it, each state is filled with the image of the discovery **its own**
+astronomers made — Colorado gets SDSS J1354+1327 (credited to Comerford at CU Boulder),
+Oklahoma the lensed quasar Q2237+0305 (Dai, OU), New York the black-hole swarm around
+Sgr A* (Hailey, Columbia). Arizona gets the MMT at Whipple and Florida the Chandra launch.
+Keep that correspondence when you swap one out; it is most of why the map is worth looking at.
+
+### Interaction notes (things that will bite you)
+
+- **The lift is a cloned path on a top layer**, not the real one. SVG has no `z-index`, so a
+  scaled state would otherwise be painted over by its neighbours. It is a *clone* because
+  re-parenting a focused element drops its focus, and a *clone rather than a `<use>`* because
+  shadow-cloned content keeps matching `.usmap-state` and ignores the lift's own rules.
+- **The clone must restate `fill`.** It only carries `.usmap-lift-shape`, so without an
+  explicit `fill` it falls back to the SVG default of black and an image-less state lifts as a
+  black silhouette.
+- **State borders live on the `.usmap-states` group, not on `.usmap-state`.** The clone
+  inherits the group's stroke only if no rule matches the element directly; move `stroke` onto
+  the states themselves and the lifted state keeps a thin blue border instead of the yellow
+  one.
+- **Image fills are set with `element.style.fill`, not a `fill` attribute** — the
+  `.usmap-state` CSS rule would beat a presentation attribute.
+- **`pointerover` fires when the page scrolls under a motionless mouse.** A keyboard user
+  arrowing through states scrolls them into view, so without the `keyboardMode` guard a
+  stationary cursor silently steals the selection back. A real `pointermove` re-arms hover,
+  and also releases a keyboard pin so reaching for the mouse behaves normally.
+- **Roving tabindex**: the map is one tab stop, not fifty-one. Left/Right move alphabetically,
+  Up/Down to the nearest state north/south, Home/End to the first/last, Escape closes.
+- **The card is measured after it is unhidden** (and with `offsetWidth`/`offsetHeight`, not
+  `getBoundingClientRect`, because it carries a `scale()` while closed). Measure it hidden and
+  it lands in the wrong corner. It is then clamped against the **viewport**, not just the
+  stage — the stage is taller than the window on most screens — and the little arrow is
+  dropped when that clamp moves the card away from its state.
+- **The mobile `<select>` is not optional.** At 375px the whole country is ~340px wide, which
+  puts Rhode Island at about two pixels; the picker is the only way in down there.
+- **DC gets a chip in the Atlantic** on a leader line. At 3.5 x 4.2 projection units it cannot
+  be hovered and cannot hold a photograph.
+- `requestAnimationFrame` does not fire in a backgrounded tab, so the card opens via a forced
+  reflow rather than waiting a frame, and the count-ups have a `setTimeout` backstop that
+  writes the final value. Without it, switching tabs mid-count leaves the card reading 0.
+
 ## Adding to the rotating stats
 
 Edit the `ROTATING_STATS` array near the top of [`assets/js/main_v4.js`](assets/js/main_v4.js):
@@ -646,6 +859,18 @@ The site is built to WCAG-minded standards. After meaningful changes, verify:
 - **`.visually-hidden`** — keep the `margin: -1px; padding: 0; border: 0` in that rule. Without
   them the 1px box can still contribute width and a flex gap next to the visible label, and it is
   now used on ~44 links.
+- **The state map (`across-america.html`)** — run axe with a state card **open**, not just on
+  the idle page; the card is most of the page's content and it does not exist until something is
+  selected. Current baseline there is also zero violations. Three things to re-check by hand
+  after touching it: the card's heading is an `<h2>` (the page's only heading above it is the
+  `<h1>`, so an `<h3>` skips a level), the map is a single tab stop with arrow-key movement
+  inside it, and keyboard focus is distinguishable from hover by **shape** — a white dashed
+  ring versus a solid yellow one — not by colour alone. Browser focus outlines are suppressed
+  on the states on purpose: an outline traces a state's bounding box rather than its silhouette
+  and reads as a stray rectangle.
+- **The map needs JavaScript**, unlike the rest of the site. The `<noscript>` block points at
+  the published dataset instead. Screen readers run JS, so this is a no-JS limitation rather
+  than an accessibility one, but it is worth knowing.
 
 ## Social sharing
 

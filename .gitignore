@@ -25,5 +25,16 @@ assets/images/discoveries/*.tif
 assets/images/discoveries/*.tiff
 assets/images/discoveries/originals/
 
+# State map fills — only the optimized, state-cropped .jpg ships.
+assets/images/states/*.png
+assets/images/states/*.heic
+assets/images/states/*.webp
+assets/images/states/*.tif
+assets/images/states/*.tiff
+assets/images/states/originals/
+
 # Raster logo masters — only the resized logo ships.
 assets/logos/originals/
+
+# Python bytecode from running the scripts locally.
+__pycache__/
