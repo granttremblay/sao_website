@@ -52,6 +52,7 @@ assets/
     add_logo.sh             Partner/mission logo pipeline + --logo-h knob (see below)
     add_state_images.sh     State map fill pipeline (see below); --spec prints target sizes
     contact_sheet.py        Builds a review sheet of all 51 state fills (see below)
+    crop_tool.py            Visual crop/focus picker for the state fills (see below)
     update_news.py          CfA news feed scraper (see below)
     update_state_data.py    Pulls the "SAO Across America" sheet into states.json (see below)
     refresh_news.sh         Cron wrapper for update_news.py (self-hosted deploys)
@@ -795,10 +796,16 @@ Two crop knobs, because most Chandra frames are a small bright object in a wide 
 sky — scale the whole frame into a state and the state reads as a hole in the map:
 
 - `zoom` (default `0.68`) crops into the subject before the cover-resize.
-- `focus` (`left|right|top|bottom|center`) moves that crop off-centre, the same idea as `focus`
-  on a `HERO_MANIFEST` entry. The Chandra launch photograph is the reason it exists: the shuttle
-  is hard left with 60% black sky to the right, so a centred crop of it is a literally black
-  rectangle (mean luminance 1.6/255 — it looked like Florida had been deleted from the map).
+- `focus` moves that crop off-centre. It takes **any CSS `background-position` value**, the same
+  convention `HERO_MANIFEST` entries use: `center`, `left`, `bottom right`, `"30% 70%"`, `25%`.
+  Percentages are the useful form — 0% holds the left or top edge, 100% the right or bottom, 50%
+  centres — and a lone `top`/`bottom` is read as a vertical instruction, as in CSS. The Chandra
+  launch photograph is why this exists: the shuttle is hard left with 60% black sky to the right,
+  so a centred crop of it is a literally black rectangle (mean luminance 1.6/255 — it looked like
+  Florida had been deleted from the map).
+
+  In the environment form, separate the pair with a **comma**, since spaces separate the states:
+  `FOCUS_OVERRIDES="FL=30%,70% AZ=left"`.
 
 **Both are stored per state in `state_images.json` and are what make a regeneration
 reproducible.** Edit them there to re-frame a state, or pass `ZOOM_OVERRIDES="FL=0.32"` /
@@ -807,6 +814,40 @@ the next run reproduces this one. They were environment-only at first, which mea
 that rescued Florida lived in nothing but a shell history and the next innocent `--force`
 silently reverted it to a black rectangle. Verified: a `--force` with no environment variables
 now reproduces every image byte-for-byte.
+
+#### Setting the crop visually
+
+Guessing focus percentages blind across fifty images is miserable, so:
+
+```bash
+python3 assets/scripts/crop_tool.py
+open assets/images/states/crop-tool.html
+```
+
+Each master gets a draggable rectangle showing **exactly the region that survives to the page**.
+Drag to move the focus point, use the slider for zoom, and the card warns in red when the kept
+region is smaller than the state's target box (i.e. the result will be upscaled and soft). Then
+**Download crops.json** and:
+
+```bash
+python3 assets/scripts/crop_tool.py --apply ~/Downloads/crops.json
+```
+
+```bash
+./assets/scripts/add_state_images.sh --force
+```
+
+`--apply` only writes `zoom` and `focus` into `state_images.json`; it never touches credits or
+re-renders anything, so it is safe to run repeatedly. Verified round-trip: applying a crop changes
+the output, and restoring the previous values reproduces the file byte-for-byte.
+
+Two things about the rectangle, because the geometry is not obvious. The pipeline crops twice —
+a `zoom` fraction of the master anchored at `focus`, then a **centred** cover-crop of that to the
+state's target box. So the region that ships is the largest target-aspect rectangle centred inside
+the zoom box, which is the composite the tool draws. And the masters are gitignored TIFFs that
+browsers cannot open, so the tool writes small JPEG proxies to `originals/_proxy/` (also
+gitignored) purely to have something to display; all the geometry is computed from the real
+master dimensions, so dragging stays accurate.
 
 #### Reviewing the whole set
 

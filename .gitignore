@@ -35,6 +35,7 @@ assets/images/states/originals/
 # Review sheet built by assets/scripts/contact_sheet.py — a working tool, and it
 # must not deploy to Pages.
 assets/images/states/contact-sheet.html
+assets/images/states/crop-tool.html
 
 # Raster logo masters — only the resized logo ships.
 assets/logos/originals/

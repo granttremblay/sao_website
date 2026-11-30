@@ -66,9 +66,12 @@ ZOOM=0.68
 # default, which is wrong whenever the subject is off to one side -- the
 # Chandra launch photograph has the shuttle hard left and 60% black sky to
 # the right, so a centred crop of it is a black rectangle. Values are
-# left|right|top|bottom|center, set per state in FOCUS_OVERRIDES, e.g.
-#   FOCUS_OVERRIDES="FL=left" ZOOM_OVERRIDES="FL=0.4" ./add_state_images.sh --force FL
-# This is the same idea as the `focus` key on HERO_MANIFEST entries.
+# any CSS background-position value -- the SAME convention HERO_MANIFEST uses:
+#   center | left | right | top | bottom | "30% 70%" | "left top" | "25%"
+# Percentages are the useful form: 0% holds the left/top edge, 100% the
+# right/bottom, 50% centres. Set it per state in state_images.json, or pass
+#   FOCUS_OVERRIDES="FL=30%,70%" ZOOM_OVERRIDES="FL=0.4" ./add_state_images.sh --force FL
+# (use a comma in the environment form, since spaces separate the pairs).
 
 FORCE=0
 SPEC=0
@@ -224,7 +227,7 @@ CROP_PY
     if [[ "${pair%%=*}" == "$abbr" ]]; then zoom="${pair##*=}"; fi
   done
   for pair in ${FOCUS_OVERRIDES:-}; do
-    if [[ "${pair%%=*}" == "$abbr" ]]; then focus="${pair##*=}"; fi
+    if [[ "${pair%%=*}" == "$abbr" ]]; then focus="${pair##*=}"; focus="${focus//,/ }"; fi
   done
 
   CROP_SETTINGS+=("$abbr=$zoom=$focus")
@@ -232,17 +235,45 @@ CROP_PY
   # Crop into the subject before the cover-resize.
   if [[ "$zoom" != "1.0" && "$zoom" != "1" ]]; then
     read -r ZW ZH < <(sips -g pixelWidth -g pixelHeight "$tmp" | awk '/pixelWidth/{w=$2} /pixelHeight/{h=$2} END{print w, h}')
-    read -r CW CH OX OY < <(python3 -c "
+    read -r CW CH OX OY < <(python3 -c '
 import sys
 w, h, z, focus = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
-cw, ch = max(8, int(w*z)), max(8, int(h*z))
-ox, oy = (w - cw)//2, (h - ch)//2          # sips' own default
-if focus == 'left':   ox = 0
-elif focus == 'right':  ox = w - cw
-elif focus == 'top':    oy = 0
-elif focus == 'bottom': oy = h - ch
-print(cw, ch, ox, oy)
-" "$ZW" "$ZH" "$zoom" "$focus")
+cw, ch = max(8, int(w * z)), max(8, int(h * z))
+
+# focus is a CSS background-position value, the same convention HERO_MANIFEST
+# entries use: keywords, percentages, or a pair of either. 0% keeps the left
+# or top edge, 100% the right or bottom, 50% centres. A single value sets the
+# horizontal and centres vertically, exactly as CSS does.
+KEY = {"left": 0.0, "right": 1.0, "top": 0.0, "bottom": 1.0, "center": 0.5, "centre": 0.5}
+VERTICAL = {"top", "bottom"}
+
+def axis(token):
+    token = token.strip().lower()
+    if token.endswith("%"):
+        return max(0.0, min(1.0, float(token[:-1]) / 100.0))
+    if token in KEY:
+        return KEY[token]
+    raise SystemExit("unusable focus value: " + token)
+
+parts = [t for t in focus.replace(",", " ").split() if t]
+if not parts:
+    fx = fy = 0.5
+elif len(parts) == 1:
+    # A lone "top"/"bottom" is a VERTICAL instruction in CSS, not horizontal.
+    if parts[0].strip().lower() in VERTICAL:
+        fx, fy = 0.5, axis(parts[0])
+    else:
+        fx, fy = axis(parts[0]), 0.5
+else:
+    a, b = parts[0].strip().lower(), parts[1].strip().lower()
+    # CSS allows the pair in either order when keywords name their own axis.
+    if a in VERTICAL or b in {"left", "right"}:
+        fy, fx = axis(a), axis(b)
+    else:
+        fx, fy = axis(a), axis(b)
+
+print(cw, ch, round((w - cw) * fx), round((h - ch) * fy))
+' "$ZW" "$ZH" "$zoom" "$focus")
     # --cropOffset takes Y then X, and only applies alongside -c.
     sips -c "$CH" "$CW" --cropOffset "$OY" "$OX" "$tmp" >/dev/null
   fi
