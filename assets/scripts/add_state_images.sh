@@ -12,6 +12,11 @@
 #   ./assets/scripts/add_state_images.sh --force AZ # re-process one that exists
 #   ZOOM_OVERRIDES="FL=0.45 AZ=1.0" ./assets/scripts/add_state_images.sh --force FL AZ
 #   ./assets/scripts/add_state_images.sh --spec   # per-state target sizes, then stop
+#   ./assets/scripts/add_state_images.sh --force --reset-crop   # after replacing
+#                                                   # the masters wholesale: ignores
+#                                                   # the zoom/focus recorded for the
+#                                                   # PREVIOUS photographs, which were
+#                                                   # tuned to a different subject
 #
 # For each master it crops to that state's own aspect ratio on the Albers USA
 # projection (read from assets/data/us_states.json), scales it to the size the
@@ -67,12 +72,14 @@ ZOOM=0.68
 
 FORCE=0
 SPEC=0
+RESET_CROP=0
 ARGS=()
 for arg in "$@"; do
   case "$arg" in
-    --force) FORCE=1 ;;
-    --spec)  SPEC=1 ;;
-    *)       ARGS+=("$arg") ;;
+    --force)      FORCE=1 ;;
+    --spec)       SPEC=1 ;;
+    --reset-crop) RESET_CROP=1 ;;
+    *)            ARGS+=("$arg") ;;
   esac
 done
 
@@ -124,12 +131,30 @@ command -v sips >/dev/null || { echo "sips not found (this script is macOS-only)
 if [[ ${#ARGS[@]} -gt 0 ]]; then
   TARGETS=("${ARGS[@]}")
 else
+  # Only files named exactly for a state the map draws. Alternates and working
+  # files (OR_2.tiff, notes.md, .DS_Store) are skipped rather than taken as
+  # targets — feeding one through would abort the whole run on the geometry
+  # lookup, after some states had already been written.
+  DRAWABLE="$(python3 -c "
+import json, sys
+print(' '.join(s['abbr'] for s in json.load(open(sys.argv[1]))))
+" "$GEOMETRY")"
   TARGETS=()
+  SKIPPED_FILES=()
   for f in "$SRC_DIR"/*; do
-    [[ -e "$f" ]] || continue
+    [[ -f "$f" ]] || continue
     base="$(basename "$f")"
-    TARGETS+=("${base%%.*}")
+    [[ "$base" == .* ]] && continue
+    cand="$(echo "${base%%.*}" | tr '[:lower:]' '[:upper:]')"
+    if [[ " $DRAWABLE " == *" $cand "* ]]; then
+      TARGETS+=("$cand")
+    else
+      SKIPPED_FILES+=("$base")
+    fi
   done
+  if [[ ${#SKIPPED_FILES[@]} -gt 0 ]]; then
+    echo "Not state names, ignored: ${SKIPPED_FILES[*]}"
+  fi
 fi
 
 [[ ${#TARGETS[@]} -gt 0 ]] || { echo "No masters found in $SRC_DIR"; exit 0; }
@@ -167,7 +192,10 @@ print(w, h)
 PY
 )
 
-  tmp="$(mktemp -t state_img).jpg"
+  # Keep the master's own extension on the scratch copy. Handing sips a .jpg
+  # name holding TIFF bytes makes it warn on every single operation, which
+  # buries any real error in noise.
+  tmp="$(mktemp -t state_img).${master##*.}"
   cp "$master" "$tmp"
 
   # Crop settings resolve in three steps, weakest first:
@@ -179,11 +207,11 @@ PY
   # persisted they lived only in whatever shell command last ran, so a later
   # `--force` silently undid them. Whatever wins here is written back to the
   # manifest at the end, so the next run reproduces this one exactly.
-  read -r zoom focus < <(python3 - "$MANIFEST" "$abbr" "$ZOOM" <<'CROP_PY'
+  read -r zoom focus < <(python3 - "$MANIFEST" "$abbr" "$ZOOM" "$RESET_CROP" <<'CROP_PY'
 import json, pathlib, sys
-manifest_path, abbr, default_zoom = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+manifest_path, abbr, default_zoom, reset = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4] == "1"
 entry = {}
-if manifest_path.exists():
+if not reset and manifest_path.exists():
     try:
         entry = json.loads(manifest_path.read_text()).get(abbr, {}) or {}
     except json.JSONDecodeError:
