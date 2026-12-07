@@ -1,5 +1,12 @@
 [
   {
+    "title": "New Dwarf Planet Candidate Discovered in Our Solar System",
+    "url": "https://www.cfa.harvard.edu/news/new-dwarf-planet-candidate-discovered-our-solar-system",
+    "date": "2026-11-04",
+    "label": "News Release",
+    "image": null
+  },
+  {
     "title": "Smithsonian STARS Begins Arizona Rollout with Yuma County",
     "url": "https://www.cfa.harvard.edu/news/smithsonian-stars-begins-arizona-rollout-yuma-county",
     "date": "2026-10-29",
@@ -19,12 +26,5 @@
     "date": "2026-10-27",
     "label": "News Release",
     "image": "assets/images/news/news_854d04c4a0.jpg"
-  },
-  {
-    "title": "The gas around Milky Way's central black hole is rich in metals, study finds",
-    "url": "https://www.cfa.harvard.edu/news/gas-around-milky-ways-central-black-hole-rich-metals-study-finds",
-    "date": "2026-10-20",
-    "label": "News Release",
-    "image": "assets/images/news/news_2baf8d0816.jpg"
   }
 ]
