@@ -1,5 +1,12 @@
 [
   {
+    "title": "A longstanding solar mystery now has a sonic twist",
+    "url": "https://www.cfa.harvard.edu/news/longstanding-solar-mystery-now-has-sonic-twist",
+    "date": "2026-12-07",
+    "label": "News Release",
+    "image": "assets/images/news/news_8a765944d4.jpg"
+  },
+  {
     "title": "New Dwarf Planet Candidate Discovered in Our Solar System",
     "url": "https://www.cfa.harvard.edu/news/new-dwarf-planet-candidate-discovered-our-solar-system",
     "date": "2026-11-04",
@@ -19,12 +26,5 @@
     "date": "2026-10-27",
     "label": "News Release",
     "image": null
-  },
-  {
-    "title": "Smithsonian Scientists Create Most Detailed Simulation Yet of the Early Universe",
-    "url": "https://www.cfa.harvard.edu/news/smithsonian-scientists-create-most-detailed-simulation-yet-early-universe",
-    "date": "2026-10-27",
-    "label": "News Release",
-    "image": "assets/images/news/news_854d04c4a0.jpg"
   }
 ]
